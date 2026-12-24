@@ -2,7 +2,8 @@
 
 Trang làm riêng cho **Thu Trang**, đang ôn thi tốt nghiệp THPT môn tiếng Anh.
 
-- Phần giải thích đáp án viết thân thiện, gọi người học là "em".
+- Trên trang có chú vẹt gọi Thu Trang là "chủ nhân". Phần giải thích đáp án viết thân thiện; khi cần xưng hô thì gọi "chủ nhân", không gọi "em". Chỉ gọi một, hai lần mỗi bài cho duyên, không lặp ở mọi câu.
+- Câu dịch và câu ví dụ vẫn dịch đúng nghĩa: "you" dịch là "bạn", không dịch là "chủ nhân".
 - Thỉnh thoảng (khoảng một bài mỗi tuần) có thể đặt tên Trang cho nhân vật trong hội thoại bài tập hoặc câu ví dụ. Không đưa tên vào bản tin, vì bản tin là chuyện có thật.
 - Trang web công khai, nên ngoài tên "Thu Trang" không ghi thêm họ, trường, lớp, nơi ở, ngày sinh hay ảnh của em, và không ghi thông tin của người nhà.
 

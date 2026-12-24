@@ -63,7 +63,7 @@ function doc(text, xong) {
   // Một số trình duyệt nhúng (Zalo, Messenger) báo xong ngay mà không phát tiếng
   const luc = performance.now();
   let daDoc = false;
-  const hong = () => { dungNghe(); $$('.cau.dang').forEach(c => c.classList.remove('dang')); bao('Trình duyệt này chưa phát được giọng đọc. Hãy mở trang bằng Chrome hoặc Safari nhé.') };
+  const hong = () => { dungNghe(); $$('.cau.dang').forEach(c => c.classList.remove('dang')); bao('Trình duyệt này chưa phát được giọng đọc. Chủ nhân hãy mở trang bằng Chrome hoặc Safari nhé.') };
   u.onstart = () => { daDoc = true };
   u.onend = () => { if (id !== luot) return; if (!daDoc && performance.now() - luc < 200) hong(); else xong?.() };
   u.onerror = e => {
@@ -172,27 +172,27 @@ const dong = d => `<h2 class="moc">${ngayViet(d.date)}</h2><ul class="dong">${d.
 /* ---------- Lời chào và chú vẹt ---------- */
 function loiChao() {
   const h = new Date().getHours();
-  return h < 5 || h >= 23 ? `Khuya rồi, ${TEN} ơi!` : `Chào buổi ${h < 11 ? 'sáng' : h < 14 ? 'trưa' : h < 18 ? 'chiều' : 'tối'}, ${TEN}!`;
+  return h < 5 || h >= 23 ? `Khuya rồi, chủ\u00a0nhân ${TEN} ơi!` : `Chào buổi ${h < 11 ? 'sáng' : h < 14 ? 'trưa' : h < 18 ? 'chiều' : 'tối'}, chủ\u00a0nhân ${TEN}!`;
 }
 const LOI_VET = [
-  `Có chuyện này hay lắm, ${TEN} lại đây Vẹt kể!`,
-  'Vẹt hóng được ba tin nóng, toàn tiếng Anh thôi nha.',
-  'Hóng hớt cũng phải có kiến thức. Đọc thôi!',
-  `${TEN} đọc to lên nhé, Vẹt nhại theo!`,
-  'Gặp từ lạ thì cứ bấm vào, đừng đoán bừa nha.',
-  'Thử nghe một lượt trước rồi hãy đọc xem sao.',
-  'Sai cũng không sao. Đọc phần giải thích là nhớ lâu hơn đó.',
-  `Hôm nay ${TEN} muốn bắt đầu bằng bài nào?`,
-  'Tự dịch trong đầu trước, rồi mới bấm nút Dịch nhé.',
-  'Lưu từ mới vào sổ, mai Vẹt nhắc ôn lại cho.'
+  'Có chuyện này hay lắm, chủ nhân lại đây Vẹt kể!',
+  'Vẹt hóng được ba tin nóng cho chủ nhân đây, toàn tiếng Anh thôi ạ.',
+  'Hóng hớt cũng phải có kiến thức. Mời chủ nhân đọc!',
+  'Chủ nhân đọc to lên nhé, Vẹt nhại theo!',
+  'Gặp từ lạ, chủ nhân cứ bấm vào, đừng đoán bừa ạ.',
+  'Chủ nhân thử nghe một lượt trước rồi hãy đọc xem sao.',
+  'Sai cũng không sao. Chủ nhân đọc phần giải thích là nhớ lâu hơn đó.',
+  'Hôm nay chủ nhân muốn bắt đầu bằng bài nào ạ?',
+  'Chủ nhân tự dịch trong đầu trước, rồi mới bấm nút Dịch nhé.',
+  'Chủ nhân lưu từ mới vào sổ, mai Vẹt nhắc ôn lại cho.'
 ];
 let soLoi = Math.floor(Date.now() / 864e5) % LOI_VET.length;
 function loiVet(xong, tongBai) {
   const h = new Date().getHours(), c = chuoiNgay();
-  if (xong === tongBai) return `Xong cả ${tongBai} bài! ${TEN} giỏi quá, Vẹt phục luôn.`;
-  if (h < 5 || h >= 23) return 'Đọc một bài ngắn thôi rồi đi ngủ sớm nhé.';
-  if (xong) return `Còn ${tongBai - xong} bài nữa thôi, ${TEN} cố lên!`;
-  if (c >= 2) return `${c} ngày liền rồi đó! ${TEN} giữ vững nha.`;
+  if (xong === tongBai) return `Xong cả ${tongBai} bài! Chủ nhân giỏi quá, Vẹt phục sát đất.`;
+  if (h < 5 || h >= 23) return 'Chủ nhân đọc một bài ngắn thôi rồi đi ngủ sớm nhé.';
+  if (xong) return `Còn ${tongBai - xong} bài nữa thôi, chủ nhân cố lên!`;
+  if (c >= 2) return `${c} ngày liền rồi đó! Chủ nhân giữ vững nha.`;
   return LOI_VET[soLoi];
 }
 function veGoc() {
@@ -209,7 +209,7 @@ function veNha() {
   trang.innerHTML = `<section class="hero"><div class="wrap"><div>
       <p class="ngay">${homNay ? '' : 'Bài mới nhất: '}${ngayViet(d.date)}</p>
       <h1>${loiChao()}</h1>
-      <p>${homNay ? `${d.items.length} bản tin hôm nay đang đợi em.` : 'Bài hôm nay chưa lên, em học bài mới nhất này trước nhé.'} Đọc tin, bấm từ được tô màu để xem nghĩa, nghe đọc lại rồi làm bài tập ôn thi.</p>
+      <p>${homNay ? `${d.items.length} bản tin hôm nay đang đợi chủ nhân.` : 'Bài hôm nay chưa lên, chủ nhân học bài mới nhất này trước nhé.'} Đọc tin, bấm từ được tô màu để xem nghĩa, nghe đọc lại rồi làm bài tập ôn thi.</p>
       <div class="tiendo">${d.items.map((_, i) => `<i class="${i < xong ? 'xong' : ''}"></i>`).join('')}<span>${xong === d.items.length ? `Đã xong cả ${d.items.length} bài` : `Đã xong ${xong}/${d.items.length} bài`}</span></div>
     </div><div class="vet"><p class="loi" id="loi" aria-live="polite">${loiVet(xong, d.items.length)}</p><button type="button" id="vet" aria-label="Xem Vẹt nói câu khác"><img src="images/vet.svg" alt="Chú vẹt đeo tai nghe đang đọc báo" width="330" height="330"></button></div></div></section>
     <section class="wrap khu"><div class="the-luoi">${d.items.map(the).join('')}</div></section>
@@ -295,7 +295,7 @@ function chonDapAn(nut) {
   const s = traLoi.filter(Boolean).length, t = traLoi.length, k = $('#ketqua');
   XONG[BAI.id] = { s, t, at: Date.now() }; store.set('xong', XONG); ghiHoc();
   k.hidden = false;
-  k.innerHTML = `<strong>${s}/${t}</strong><p>${s === t ? `Trọn điểm! ${TEN} xuất sắc quá. Lưu vài từ mới rồi sang bài tiếp theo nhé.` : s >= t * .7 ? `Tốt lắm, ${TEN}! Đọc lại phần giải thích của câu sai trước khi sang bài khác nhé.` : `Không sao đâu ${TEN}. Đọc lại bài một lượt, bật bản dịch những câu còn vướng rồi làm lại nhé.`}</p>
+  k.innerHTML = `<strong>${s}/${t}</strong><p>${s === t ? `Trọn điểm! Chủ nhân xuất sắc quá. Lưu vài từ mới rồi sang bài tiếp theo nhé.` : s >= t * .7 ? `Tốt lắm, thưa chủ nhân! Đọc lại phần giải thích của câu sai trước khi sang bài khác nhé.` : `Không sao đâu chủ nhân. Đọc lại bài một lượt, bật bản dịch những câu còn vướng rồi làm lại nhé.`}</p>
     <div class="hang"><button class="nut" type="button" id="lam-lai">Làm lại</button><a class="nut" href="#home">Bài khác</a></div>`;
 }
 
@@ -316,7 +316,7 @@ function moOn(het) {
 function veThe() {
   const v = SO[hang[0]];
   if (!v) {
-    trang.innerHTML = `<section class="wrap on"><div class="trong"><img src="images/vet.svg" alt="" width="190" height="190"><h1>${tong ? `Ôn xong rồi, ${TEN} giỏi quá!` : 'Hôm nay không có từ nào đến hạn'}</h1><p>${tong ? 'Từ nào nhớ tốt sẽ quay lại sau vài ngày, đúng lúc sắp quên.' : 'Đọc thêm bài và lưu từ mới nhé.'}</p><a class="nut chinh" href="#home">Về trang chủ</a><a class="nut" href="#so-tu">Mở sổ từ</a></div></section>`;
+    trang.innerHTML = `<section class="wrap on"><div class="trong"><img src="images/vet.svg" alt="" width="190" height="190"><h1>${tong ? 'Ôn xong rồi, chủ nhân giỏi quá!' : 'Hôm nay không có từ nào đến hạn'}</h1><p>${tong ? 'Từ nào nhớ tốt sẽ quay lại sau vài ngày, đúng lúc sắp quên.' : 'Chủ nhân đọc thêm bài và lưu từ mới nhé.'}</p><a class="nut chinh" href="#home">Về trang chủ</a><a class="nut" href="#so-tu">Mở sổ từ</a></div></section>`;
     return;
   }
   trang.innerHTML = `<section class="wrap on"><p>Còn ${hang.length} thẻ</p>
