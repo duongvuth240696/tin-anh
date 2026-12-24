@@ -10,7 +10,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('tam-' + k, JSON.stringify(v)); return true } catch { return false } }
 };
 const trang = $('#trang'), bang = $('#bang-tu');
-const TEN = 'Thu Trang';
+const TEN = 'Thu\u00a0Trang'; // khoảng trắng không ngắt dòng, để tên luôn đi liền
 
 const CHU_DE = {
   'am-nhac': ['Âm nhạc', 'pink'], 'lich-su': ['Lịch sử', 'orange'], 'khoa-hoc': ['Khoa học', 'blue'],
@@ -63,7 +63,7 @@ function doc(text, xong) {
   // Một số trình duyệt nhúng (Zalo, Messenger) báo xong ngay mà không phát tiếng
   const luc = performance.now();
   let daDoc = false;
-  const hong = () => { dungNghe(); $$('.cau.dang').forEach(c => c.classList.remove('dang')); bao('Trình duyệt này chưa phát được giọng đọc. Chủ nhân hãy mở trang bằng Chrome hoặc Safari nhé.') };
+  const hong = () => { dungNghe(); $$('.cau.dang').forEach(c => c.classList.remove('dang')); bao('Trình duyệt này chưa phát được giọng đọc. Phiền ngài mở trang bằng Chrome hoặc Safari nhé.') };
   u.onstart = () => { daDoc = true };
   u.onend = () => { if (id !== luot) return; if (!daDoc && performance.now() - luc < 200) hong(); else xong?.() };
   u.onerror = e => {
@@ -169,32 +169,56 @@ const the = x => `<a class="the" href="#bai-${esc(x.id)}" style="${mau(x.cat)}">
   <div>${nhan(x)}<h3 lang="en">${esc(x.title)}</h3><p class="cuoi">${x.words} từ, ${x.quiz} câu bài tập</p></div></a>`;
 const dong = d => `<h2 class="moc">${ngayViet(d.date)}</h2><ul class="dong">${d.items.map(x => `<li><a href="#bai-${esc(x.id)}" style="${mau(x.cat)}"><img src="${esc(x.img)}" alt="" loading="lazy" width="112" height="70"><div><h3 lang="en">${esc(x.title)}</h3>${nhan(x)}</div></a></li>`).join('')}</ul>`;
 
-/* ---------- Lời chào và chú vẹt ---------- */
-function loiChao() {
-  const h = new Date().getHours();
-  return h < 5 || h >= 23 ? `Khuya rồi, chủ\u00a0nhân ${TEN} ơi!` : `Chào buổi ${h < 11 ? 'sáng' : h < 14 ? 'trưa' : h < 18 ? 'chiều' : 'tối'}, chủ\u00a0nhân ${TEN}!`;
+/* ---------- Vẹt xưng hô theo ngữ cảnh ----------
+   Trang chủ: vai theo giờ. Trong bài: vai theo chủ đề. Mỗi màn hình chỉ dùng một cách gọi. */
+const VAI_GIO = {
+  sang: { chao: `Chào buổi sáng, sếp ${TEN}!`,
+    co: n => `Báo cáo sếp, ${n} tin hôm nay đã sẵn sàng.`, chua: 'Báo cáo sếp, tin hôm nay chưa về. Sếp xem tạm số mới nhất nhé.',
+    loi: ['Sếp ơi, hôm nay mình chốt KPI ba bài nhé!', 'Có tin nóng, sếp duyệt bài nào trước ạ?', 'Sếp đọc to lên, Vẹt ghi biên bản cho.', 'Từ nào lạ sếp cứ bấm, Vẹt trình nghĩa liền.'],
+    con: n => `Còn ${n} bài nữa là đủ KPI, sếp ơi!`, xong: 'Đủ KPI cả ngày rồi! Sếp làm việc năng suất quá trời.', chuoi: c => `${c} ngày liền không nghỉ buổi nào, sếp chăm dữ!` },
+  trua: { chao: `Mời ngài ${TEN} dùng tin trưa!`,
+    co: n => `Hôm nay bếp có ${n} món tin nóng hổi, mời ngài chọn.`, chua: 'Món hôm nay còn trên bếp, mời ngài dùng tạm số mới nhất.',
+    loi: ['Thực đơn trưa có ba món tin, ngài dùng món nào trước ạ?', 'Ngài ăn cơm chưa? Vừa ăn vừa nghe bài cũng được ạ.', 'Từ nào khó nuốt, ngài bấm vào là Vẹt gỡ xương cho.'],
+    con: n => `Còn ${n} món nữa thôi, mời ngài dùng nốt ạ.`, xong: 'Ngài dùng sạch cả thực đơn! Vẹt xin ngả mũ.', chuoi: c => `Khách quen ${c} ngày liền! Ngài được Vẹt xếp bàn VIP.` },
+  chieu: { chao: `Chào buổi chiều, chủ\u00a0nhân ${TEN}!`,
+    co: n => `${n} tin hôm nay đang đợi chủ nhân.`, chua: 'Tin hôm nay chưa lên, chủ nhân học tạm số mới nhất nhé.',
+    loi: ['Có chuyện này hay lắm, chủ nhân lại đây Vẹt kể!', 'Chủ nhân đọc to lên nhé, Vẹt nhại theo!', 'Hóng hớt cũng phải có kiến thức. Mời chủ nhân đọc!', 'Chủ nhân tự dịch trong đầu trước, rồi mới bấm nút Dịch nhé.'],
+    con: n => `Còn ${n} bài nữa thôi, chủ nhân cố lên!`, xong: 'Xong hết rồi! Chủ nhân xịn quá, Vẹt đi khoe cả xóm đây.', chuoi: c => `${c} ngày liền rồi đó! Chủ nhân giữ phong độ nha.` },
+  toi: { chao: `Bệ\u00a0hạ ${TEN} giá\u00a0đáo!`,
+    co: n => `Khởi bẩm bệ hạ, ${n} tấu chương hôm nay đã dâng lên.`, chua: 'Khởi bẩm bệ hạ, tin hôm nay chưa về tới. Mời bệ hạ xem số mới nhất.',
+    loi: ['Thần Vẹt xin dâng ba tin nóng, mời bệ hạ ngự lãm.', 'Từ nào làm khó bệ hạ, bấm vào là thần xử ngay.', 'Bệ hạ đọc to lên, thần xin nhại theo!', 'Bệ hạ muốn phê bài nào trước ạ?'],
+    con: n => `Còn ${n} tấu chương nữa thôi, bệ hạ ơi!`, xong: 'Bệ hạ phê xong hết tấu chương rồi! Thần phục sát đất.', chuoi: c => `${c} ngày liền thiết triều, bệ hạ đúng là minh quân!` },
+  khuya: { chao: `Khuya rồi, nàng ${TEN} ơi!`,
+    co: n => `${n} tin hôm nay vẫn ở đây, mai nàng đọc cũng chưa muộn.`, chua: 'Tin ngày mới chưa về. Nàng cứ ngủ đi, sáng dậy là có.',
+    loi: ['Nàng đọc một bài ngắn thôi rồi đi ngủ nhé.', 'Thức khuya hại da lắm nàng ơi, mai học tiếp nha.', 'Nghe một bài cho dễ ngủ rồi tắt máy nha nàng.'],
+    con: n => `${n} bài còn lại để mai cũng được, nàng ngủ sớm nha.`, xong: 'Nàng học xong hết rồi. Ngủ ngon nhé!', chuoi: c => `${c} ngày liền rồi, nàng chăm ghê. Giờ thì đi ngủ nha.` }
+};
+const vaiGio = () => { const h = new Date().getHours(); return VAI_GIO[h < 5 || h >= 23 ? 'khuya' : h < 11 ? 'sang' : h < 14 ? 'trua' : h < 18 ? 'chieu' : 'toi'] };
+let soLoi = Math.floor(Date.now() / 864e5);
+const loiThuong = v => v.loi[soLoi % v.loi.length];
+function loiVet(v, xong, tongBai) {
+  const c = chuoiNgay();
+  return xong === tongBai ? v.xong : xong ? v.con(tongBai - xong) : c >= 2 ? v.chuoi(c) : loiThuong(v);
 }
-const LOI_VET = [
-  'Có chuyện này hay lắm, chủ nhân lại đây Vẹt kể!',
-  'Vẹt hóng được ba tin nóng cho chủ nhân đây, toàn tiếng Anh thôi ạ.',
-  'Hóng hớt cũng phải có kiến thức. Mời chủ nhân đọc!',
-  'Chủ nhân đọc to lên nhé, Vẹt nhại theo!',
-  'Gặp từ lạ, chủ nhân cứ bấm vào, đừng đoán bừa ạ.',
-  'Chủ nhân thử nghe một lượt trước rồi hãy đọc xem sao.',
-  'Sai cũng không sao. Chủ nhân đọc phần giải thích là nhớ lâu hơn đó.',
-  'Hôm nay chủ nhân muốn bắt đầu bằng bài nào ạ?',
-  'Chủ nhân tự dịch trong đầu trước, rồi mới bấm nút Dịch nhé.',
-  'Chủ nhân lưu từ mới vào sổ, mai Vẹt nhắc ôn lại cho.'
-];
-let soLoi = Math.floor(Date.now() / 864e5) % LOI_VET.length;
-function loiVet(xong, tongBai) {
-  const h = new Date().getHours(), c = chuoiNgay();
-  if (xong === tongBai) return `Xong cả ${tongBai} bài! Chủ nhân giỏi quá, Vẹt phục sát đất.`;
-  if (h < 5 || h >= 23) return 'Chủ nhân đọc một bài ngắn thôi rồi đi ngủ sớm nhé.';
-  if (xong) return `Còn ${tongBai - xong} bài nữa thôi, chủ nhân cố lên!`;
-  if (c >= 2) return `${c} ngày liền rồi đó! Chủ nhân giữ vững nha.`;
-  return LOI_VET[soLoi];
+
+// [cách gọi, lời mời làm bài tập, lời khen trọn điểm]
+const VAI_BAI = {
+  'am-nhac': ['idol', 'Mời idol lên sân khấu!', 'Idol chiếm trọn spotlight rồi!'],
+  'lich-su': ['bệ hạ', 'Mời bệ hạ lâm triều!', 'Bệ hạ vạn tuế!'],
+  'van-hoc': ['nàng', 'Mời nàng cầm bút!', 'Nàng vừa có nhan sắc vừa có học thức!'],
+  'khoa-hoc': ['sếp', 'Mời sếp vào phòng thí nghiệm!', 'Trong lòng Vẹt, sếp có giải Nobel rồi!'],
+  'cong-nghe': ['sếp', 'Mời sếp khởi động máy!', 'Sếp chạy mượt, không một lỗi nào!'],
+  'the-gioi': ['chủ nhân', 'Mời chủ nhân lên đường!', 'Chủ nhân đi khắp năm châu mà không lạc câu nào!'],
+  'viet-nam': ['chủ nhân', 'Mời chủ nhân vào việc!', 'Chủ nhân làm rạng danh cả xóm rồi!']
+};
+const vaiBai = () => VAI_BAI[BAI.cat] || VAI_BAI['the-gioi'];
+function loiKetQua(s, t) {
+  const [goi, , khen] = vaiBai();
+  if (s === t) return `Trọn điểm! ${khen} Lưu vài từ mới rồi sang bài tiếp theo thôi.`;
+  if (s >= t * .7) return `Ngon lành, ${goi} ơi! Xem lại phần giải thích của câu sai nữa là chắc kèo.`;
+  return `Không sao đâu ${goi} ơi, sai bây giờ còn hơn sai lúc thi. Đọc lại bài một lượt, bật bản dịch những câu còn vướng rồi làm lại nhé.`;
 }
+
 function veGoc() {
   const x = Object.values(XONG), so = Object.values(SO), t = x.reduce((a, b) => a + b.t, 0);
   if (!x.length && !so.length) return '';
@@ -204,14 +228,14 @@ function veGoc() {
 }
 
 function veNha() {
-  const d = MUC_LUC[0], xong = d.items.filter(x => XONG[x.id]).length, on = canOn().length, homNay = d.date === ngayMay();
+  const d = MUC_LUC[0], xong = d.items.filter(x => XONG[x.id]).length, on = canOn().length, homNay = d.date === ngayMay(), v = vaiGio();
   const cu = MUC_LUC.slice(1, 4);
   trang.innerHTML = `<section class="hero"><div class="wrap"><div>
       <p class="ngay">${homNay ? '' : 'Bài mới nhất: '}${ngayViet(d.date)}</p>
-      <h1>${loiChao()}</h1>
-      <p>${homNay ? `${d.items.length} bản tin hôm nay đang đợi chủ nhân.` : 'Bài hôm nay chưa lên, chủ nhân học bài mới nhất này trước nhé.'} Đọc tin, bấm từ được tô màu để xem nghĩa, nghe đọc lại rồi làm bài tập ôn thi.</p>
+      <h1>${v.chao}</h1>
+      <p>${homNay ? v.co(d.items.length) : v.chua} Đọc tin, bấm từ được tô màu để xem nghĩa, nghe đọc lại rồi làm bài tập ôn thi.</p>
       <div class="tiendo">${d.items.map((_, i) => `<i class="${i < xong ? 'xong' : ''}"></i>`).join('')}<span>${xong === d.items.length ? `Đã xong cả ${d.items.length} bài` : `Đã xong ${xong}/${d.items.length} bài`}</span></div>
-    </div><div class="vet"><p class="loi" id="loi" aria-live="polite">${loiVet(xong, d.items.length)}</p><button type="button" id="vet" aria-label="Xem Vẹt nói câu khác"><img src="images/vet.svg" alt="Chú vẹt đeo tai nghe đang đọc báo" width="330" height="330"></button></div></div></section>
+    </div><div class="vet"><p class="loi" id="loi" aria-live="polite">${loiVet(v, xong, d.items.length)}</p><button type="button" id="vet" aria-label="Xem Vẹt nói câu khác"><img src="images/vet.svg" alt="Chú vẹt đeo tai nghe đang đọc báo" width="330" height="330"></button></div></div></section>
     <section class="wrap khu"><div class="the-luoi">${d.items.map(the).join('')}</div></section>
     ${veGoc()}
     ${on ? `<section class="nhac"><div class="wrap"><div><h2>${on} từ đang chờ ôn</h2><p>Ôn bằng thẻ lật, mỗi từ chỉ vài giây.</p></div><a class="nut" href="#on-tap">Ôn ngay</a></div></section>` : ''}
@@ -256,7 +280,7 @@ async function veBai(id) {
     </div>
     <aside class="ds-tu"><h2>${Object.keys(b.vocab).length} từ trong bài</h2><ul>${Object.entries(b.vocab).map(([k, v]) => `<li><button type="button" data-tu="${k}"><b lang="en">${esc(v.word)}</b><small>${esc(v.vi)}</small></button></li>`).join('')}</ul>
       <button class="nut chinh" type="button" id="luu-het">${icon('sao')}Lưu tất cả</button></aside></div>
-    <section class="bt"><div class="wrap"><h2>Bài tập</h2><p>${b.quiz.length} câu trắc nghiệm theo dạng đề tốt nghiệp THPT. Chọn là biết đúng sai ngay.</p><div id="cac-cau"></div></div></section>
+    <section class="bt"><div class="wrap"><h2>Bài tập</h2><p>${b.quiz.length} câu trắc nghiệm theo dạng đề tốt nghiệp THPT, chọn là biết đúng sai ngay. ${vaiBai()[1]}</p><div id="cac-cau"></div></div></section>
     <div class="wrap nguon"><b>Nguồn tin</b><ul>${b.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>${s.date ? ` (${esc(s.date)})` : ''}</li>`).join('')}</ul></div>
   </article>`;
   veMay(); veChon(); veQuiz();
@@ -290,12 +314,12 @@ function chonDapAn(nut) {
     else if (k === j) { b.classList.add('sai'); b.insertAdjacentHTML('beforeend', icon('dong')) }
   });
   const g = $('.giai', o);
-  g.hidden = false; g.innerHTML = `<b>${dung ? 'Đúng rồi.' : `Chưa đúng, đáp án là ${'ABCD'[q.answer]}.`}</b> ${esc(q.why)}`;
+  g.hidden = false; g.innerHTML = `<b>${dung ? ['Chuẩn luôn!', 'Đúng rồi, quá mượt!', 'Chính xác, đỉnh!'][i % 3] : `${['Chưa đúng', 'Hơi lệch sóng rồi', 'Chưa phải câu này'][i % 3]}, đáp án là ${'ABCD'[q.answer]}.`}</b> ${esc(q.why)}`;
   if (traLoi.includes(null)) return;
   const s = traLoi.filter(Boolean).length, t = traLoi.length, k = $('#ketqua');
   XONG[BAI.id] = { s, t, at: Date.now() }; store.set('xong', XONG); ghiHoc();
   k.hidden = false;
-  k.innerHTML = `<strong>${s}/${t}</strong><p>${s === t ? `Trọn điểm! Chủ nhân xuất sắc quá. Lưu vài từ mới rồi sang bài tiếp theo nhé.` : s >= t * .7 ? `Tốt lắm, thưa chủ nhân! Đọc lại phần giải thích của câu sai trước khi sang bài khác nhé.` : `Không sao đâu chủ nhân. Đọc lại bài một lượt, bật bản dịch những câu còn vướng rồi làm lại nhé.`}</p>
+  k.innerHTML = `<strong>${s}/${t}</strong><p>${loiKetQua(s, t)}</p>
     <div class="hang"><button class="nut" type="button" id="lam-lai">Làm lại</button><a class="nut" href="#home">Bài khác</a></div>`;
 }
 
@@ -306,7 +330,7 @@ function veSo() {
     ${ds.length ? `<ul class="so">${ds.map(([k, v]) => `<li><button type="button" data-so="${esc(k)}"><b lang="en">${esc(v.word)}</b>${esc(v.vi)}</button>
       <button class="tron" type="button" data-doc="${esc(v.word)}" aria-label="Nghe từ ${esc(v.word)}">${icon('loa')}</button>
       <button class="tron" type="button" data-xoa="${esc(k)}" aria-label="Bỏ từ ${esc(v.word)}">${icon('dong')}</button></li>`).join('')}</ul>`
-      : `<div class="trong"><img src="images/vet.svg" alt="" width="190" height="190"><h2>Sổ còn trống</h2><p>Khi đọc bài, bấm vào từ được tô màu rồi chọn "Lưu vào sổ từ".</p><a class="nut chinh" href="#home">Đọc bài hôm nay</a></div>`}</section>`;
+      : `<div class="trong"><img src="images/vet.svg" alt="" width="190" height="190"><h2>Sổ còn trống, thưa chủ nhân</h2><p>Khi đọc bài, bấm vào từ được tô màu rồi chọn "Lưu vào sổ từ".</p><a class="nut chinh" href="#home">Đọc bài hôm nay</a></div>`}</section>`;
 }
 let hang = [], lat = false, tong = 0;
 function moOn(het) {
@@ -316,7 +340,7 @@ function moOn(het) {
 function veThe() {
   const v = SO[hang[0]];
   if (!v) {
-    trang.innerHTML = `<section class="wrap on"><div class="trong"><img src="images/vet.svg" alt="" width="190" height="190"><h1>${tong ? 'Ôn xong rồi, chủ nhân giỏi quá!' : 'Hôm nay không có từ nào đến hạn'}</h1><p>${tong ? 'Từ nào nhớ tốt sẽ quay lại sau vài ngày, đúng lúc sắp quên.' : 'Chủ nhân đọc thêm bài và lưu từ mới nhé.'}</p><a class="nut chinh" href="#home">Về trang chủ</a><a class="nut" href="#so-tu">Mở sổ từ</a></div></section>`;
+    trang.innerHTML = `<section class="wrap on"><div class="trong"><img src="images/vet.svg" alt="" width="190" height="190"><h1>${tong ? 'Ôn xong rồi, trí nhớ của chủ nhân xịn thật!' : 'Hôm nay không có từ nào đến hạn'}</h1><p>${tong ? 'Từ nào nhớ tốt sẽ quay lại sau vài ngày, đúng lúc sắp quên.' : 'Chủ nhân đọc thêm bài và lưu từ mới nhé.'}</p><a class="nut chinh" href="#home">Về trang chủ</a><a class="nut" href="#so-tu">Mở sổ từ</a></div></section>`;
     return;
   }
   trang.innerHTML = `<section class="wrap on"><p>Còn ${hang.length} thẻ</p>
@@ -366,7 +390,7 @@ document.addEventListener('click', e => {
   else if (tim('#dich-het')) { const mo = $$('.cau .vi').some(v => v.hidden); $$('.cau').forEach(c => dich(c, mo)) }
   else if (tim('[data-dich]') || (tim('.cau .en') && getSelection().isCollapsed)) dich(tim('.cau'));
   else if ((x = tim('[data-chon]'))) chonDapAn(x);
-  else if (tim('#vet')) { soLoi = (soLoi + 1) % LOI_VET.length; $('#loi').textContent = LOI_VET[soLoi] }
+  else if (tim('#vet')) { soLoi++; $('#loi').textContent = loiThuong(vaiGio()) }
   else if (tim('#lam-lai')) { veQuiz(); $('.bt').scrollIntoView({ behavior: 'smooth' }) }
   else if (tim('#lat')) { lat = !lat; veThe(); $('#lat').focus({ preventScroll: true }) }
   else if ((x = tim('[data-nho]'))) chamThe(x.dataset.nho === '1');
@@ -402,7 +426,7 @@ async function di() {
     else veNha();
   } catch (err) {
     console.error(err);
-    trang.innerHTML = `<div class="wrap trong"><img src="images/vet.svg" alt="" width="190" height="190"><h1>Chưa mở được trang này</h1><p>Kiểm tra mạng rồi tải lại trang. Nếu vẫn lỗi, quay về trang chủ chọn bài khác.</p><a class="nut chinh" href="#home">Về trang chủ</a></div>`;
+    trang.innerHTML = `<div class="wrap trong"><img src="images/vet.svg" alt="" width="190" height="190"><h1>Chưa mở được trang này, mong ngài thứ lỗi</h1><p>Ngài kiểm tra mạng rồi tải lại trang. Nếu vẫn lỗi, quay về trang chủ chọn bài khác.</p><a class="nut chinh" href="#home">Về trang chủ</a></div>`;
   }
   scrollTo(0, 0);
 }
