@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tin Anh Mỗi Ngày</title>
+<meta name="description" content="Mỗi ngày ba bản tin tiếng Anh ngắn, có bản dịch, từ vựng, giọng đọc và bài tập theo dạng đề tốt nghiệp THPT.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="images/vet.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<script>
+try { const t = localStorage.getItem('tam-theme'); if (t) document.documentElement.dataset.theme = t } catch {}
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-loa" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-phat" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-dung" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13" stroke-width="3.6"/></symbol>
+  <symbol id="i-dau" viewBox="0 0 24 24"><path d="M6 6v12M18 6.5v11L9.5 12z"/></symbol>
+  <symbol id="i-troi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></symbol>
+  <symbol id="i-trang" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+  <symbol id="i-sao" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></symbol>
+  <symbol id="i-dong" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-lui" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-dung-roi" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home"><img src="images/vet.svg" alt="" width="44" height="44"><span>Tin Anh Mỗi Ngày</span></a>
+    <nav aria-label="Các trang">
+      <a href="#home" data-nav="home">Hôm nay</a>
+      <a href="#kho" data-nav="kho">Bài cũ</a>
+      <a href="#so-tu" data-nav="so-tu">Sổ từ <b id="so-luong" hidden></b></a>
+    </nav>
+    <button id="doi-nen" class="tron" type="button" aria-label="Đổi nền sáng, tối"><svg><use href="#i-trang"/></svg></button>
+  </div>
+</header>
+
+<main id="trang" tabindex="-1"><p class="wrap cho">Đang mở bài hôm nay...</p></main>
+
+<div id="bang-tu" role="dialog" aria-label="Giải thích từ" tabindex="-1" hidden></div>
+<div id="bao" role="status" aria-live="polite"></div>
+
+<footer>
+  <div class="wrap">
+    <p>Bài tiếng Anh được viết lại ngắn gọn từ các nguồn ghi cuối mỗi bài, không phải nguyên văn báo. Nội dung và tranh do AI soạn, thấy chỗ nào lạ thì đối chiếu với nguồn nhé.</p>
+    <p>Từ đã lưu và điểm số nằm trong trình duyệt của máy này.</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

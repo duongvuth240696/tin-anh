@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#1e2142" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="500" fill="#ff6f8f" stroke="none"/>
+  <g stroke="none">
+    <path d="M400-40L90 500h620z" fill="#ff92a9"/>
+    <circle cx="400" cy="205" r="190" fill="#ffc2ce"/>
+    <path d="M0 440c120-40 260-30 400-10s290 20 400-14v84H0z" fill="#fff"/>
+  </g>
+  <!-- tuyết -->
+  <g fill="#fff" stroke="none">
+    <circle cx="60" cy="70" r="8"/><circle cx="140" cy="160" r="6"/><circle cx="96" cy="270" r="9"/><circle cx="212" cy="54" r="7"/><circle cx="262" cy="126" r="5"/>
+    <circle cx="742" cy="66" r="8"/><circle cx="664" cy="128" r="6"/><circle cx="716" cy="238" r="9"/><circle cx="586" cy="50" r="7"/><circle cx="548" cy="118" r="5"/><circle cx="40" cy="380" r="6"/><circle cx="764" cy="372" r="7"/>
+  </g>
+  <!-- nốt nhạc -->
+  <g fill="#ffcf3f">
+    <path d="M128 116v-58l46-10v56" fill="none" stroke-width="8"/><ellipse cx="116" cy="118" rx="14" ry="11"/><ellipse cx="162" cy="106" rx="14" ry="11"/>
+    <path d="M676 176v-58c20 4 28 14 26 32" fill="none" stroke-width="8"/><ellipse cx="664" cy="178" rx="14" ry="11"/>
+  </g>
+  <!-- bục -->
+  <path d="M300 318h200v146H300z" fill="#ffcf3f"/><path d="M120 362h180v102H120z" fill="#6fb1ff"/><path d="M500 384h180v80H500z" fill="#4fd8ae"/>
+  <g font-family="Arial Rounded MT Bold, Verdana, sans-serif" font-weight="900" text-anchor="middle" fill="#fff" stroke-width="9" paint-order="stroke">
+    <text x="400" y="424" font-size="88">1</text><text x="210" y="440" font-size="64">2</text><text x="590" y="446" font-size="54">3</text>
+  </g>
+  <!-- cây thông -->
+  <rect x="380" y="282" width="40" height="38" fill="#a3623a"/>
+  <path d="M400 150l98 136c-60 18-136 18-196 0z" fill="#17a673"/>
+  <path d="M400 100l80 122c-50 16-110 16-160 0z" fill="#1fbd85"/>
+  <path d="M400 48l60 106c-38 14-82 14-120 0z" fill="#3ad6a0"/>
+  <path d="M400 8l10 20 22 3-16 16 4 22-20-10-20 10 4-22-16-16 22-3z" fill="#ffcf3f"/>
+  <path d="M334 262c44 14 90 10 134-6" fill="none" stroke="#ffcf3f" stroke-width="7"/>
+  <circle cx="352" cy="266" r="9" fill="#ff5d7d"/><circle cx="400" cy="272" r="9" fill="#6fb1ff"/><circle cx="448" cy="263" r="9" fill="#fff"/>
+  <!-- mặt cây -->
+  <g stroke="none"><circle cx="376" cy="172" r="10" fill="#1e2142"/><circle cx="424" cy="172" r="10" fill="#1e2142"/><circle cx="380" cy="168" r="3.5" fill="#fff"/><circle cx="428" cy="168" r="3.5" fill="#fff"/><ellipse cx="358" cy="192" rx="9" ry="6" fill="#ff9db1"/><ellipse cx="442" cy="192" rx="9" ry="6" fill="#ff9db1"/></g>
+  <path d="M384 188c6 18 26 18 32 0z" fill="#ff5d7d"/>
+  <!-- tai nghe -->
+  <path d="M332 176c-6-84 142-84 136 0" fill="none" stroke-width="17"/><path d="M332 176c-6-84 142-84 136 0" fill="none" stroke="#6fb1ff" stroke-width="7"/>
+  <rect x="316" y="160" width="28" height="48" rx="13" fill="#6fb1ff"/><rect x="456" y="160" width="28" height="48" rx="13" fill="#6fb1ff"/>
+  <!-- chuông -->
+  <circle cx="210" cy="346" r="14" fill="#a3623a"/>
+  <path d="M210 226c38 0 46 34 48 62 2 22 10 32 20 44H142c10-12 18-22 20-44 2-28 10-62 48-62z" fill="#ffb52e"/>
+  <path d="M180 252c-6 10-8 22-8 34" fill="none" stroke="#fff3c4" stroke-width="8"/>
+  <path d="M210 226c-26-26-48-12-42 6 14 6 30 2 42-6 12 8 28 12 42 6 6-18-16-32-42-6z" fill="#ff5d7d"/>
+  <g stroke="none"><circle cx="194" cy="282" r="8" fill="#1e2142"/><circle cx="230" cy="282" r="8" fill="#1e2142"/><ellipse cx="180" cy="300" rx="8" ry="5" fill="#ff8a65"/><ellipse cx="244" cy="300" rx="8" ry="5" fill="#ff8a65"/></g>
+  <path d="M200 296c4 12 20 12 24 0z" fill="#fff"/>
+  <!-- hộp quà -->
+  <rect x="532" y="282" width="116" height="100" rx="10" fill="#fff"/><path d="M578 282h24v100h-24z" fill="#ff5d7d"/>
+  <rect x="522" y="260" width="136" height="32" rx="9" fill="#ffd9e1"/><path d="M578 260h24v32h-24z" fill="#ff5d7d"/>
+  <path d="M590 260c-34-40-62-20-44 0zM590 260c34-40 62-20 44 0z" fill="#ff5d7d"/>
+  <g stroke="none"><circle cx="560" cy="326" r="8" fill="#1e2142"/><circle cx="620" cy="326" r="8" fill="#1e2142"/><ellipse cx="548" cy="344" rx="8" ry="5" fill="#ff9db1"/><ellipse cx="632" cy="344" rx="8" ry="5" fill="#ff9db1"/></g>
+  <path d="M580 342c4 12 16 12 20 0z" fill="#fff"/>
+  <path d="M690 262c-18-16-30-28-20-40 8-8 16-2 20 6 4-8 12-14 20-6 10 12-2 24-20 40z" fill="#fff"/>
+</svg>

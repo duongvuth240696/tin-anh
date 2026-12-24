@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#1e2142" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="500" fill="#2c5fd6" stroke="none"/>
+  <g stroke="none"><path d="M0 330c200-90 420-70 800-190v360H0z" fill="#2450bb"/><path d="M0 430c260-80 520-50 800-150v220H0z" fill="#1d429e"/></g>
+  <!-- sao -->
+  <g fill="#fff" stroke="none">
+    <circle cx="300" cy="50" r="4"/><circle cx="380" cy="96" r="3"/><circle cx="470" cy="38" r="5"/><circle cx="560" cy="84" r="3"/><circle cx="752" cy="52" r="4"/><circle cx="764" cy="206" r="4"/><circle cx="60" cy="300" r="4"/><circle cx="36" cy="408" r="3"/><circle cx="150" cy="462" r="4"/><circle cx="690" cy="462" r="4"/><circle cx="770" cy="386" r="3"/><circle cx="250" cy="250" r="3"/>
+    <path d="M660 40l5 13 13 5-13 5-5 13-5-13-13-5 13-5zM104 372l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM560 440l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#ffe48a"/>
+  </g>
+  <!-- Mặt Trời đeo kính -->
+  <g fill="#ff9f43"><path d="M196 24l44 4-34 28zM212 92l40 20-42 14zM184 156l22 38-42-8zM124 196l-4 44-28-34zM52 206l-28 34-4-44z"/></g>
+  <circle cx="84" cy="78" r="118" fill="#ffcf3f"/>
+  <path d="M34 60h50l-4 24c-4 14-34 14-40 0zM98 60h50l-6 24c-6 14-36 14-40 0z" fill="#1e2142"/><path d="M26 58h130" fill="none" stroke-width="8"/>
+  <path d="M48 68l12 0M112 68l12 0" stroke="#fff" fill="none"/>
+  <path d="M66 116c10 20 40 20 52 0z" fill="#ff5d7d"/>
+  <!-- quỹ đạo -->
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 16"><ellipse cx="410" cy="300" rx="330" ry="112" transform="rotate(-14 410 300)"/><ellipse cx="410" cy="300" rx="238" ry="196" transform="rotate(20 410 300)"/></g>
+  <!-- Sao Thủy -->
+  <circle cx="410" cy="300" r="140" fill="#d3b8a3"/>
+  <path d="M500 194c60 60 60 150-6 206-40 34-100 42-148 24 120 4 210-90 154-230z" fill="#b08f78" stroke="none"/>
+  <g fill="#b99a84" stroke-width="4"><ellipse cx="342" cy="220" rx="30" ry="20" transform="rotate(-24 342 220)"/><circle cx="448" cy="196" r="15"/><circle cx="312" cy="318" r="15"/><ellipse cx="452" cy="396" rx="26" ry="15" transform="rotate(-20 452 396)"/><circle cx="508" cy="284" r="13"/><circle cx="366" cy="400" r="10"/></g>
+  <path d="M388 166c12-10 32-10 44 0-10 12-34 12-44 0z" fill="#dff6ff" stroke-width="4"/>
+  <g stroke="none"><circle cx="374" cy="292" r="15" fill="#1e2142"/><circle cx="450" cy="292" r="15" fill="#1e2142"/><circle cx="379" cy="286" r="5.500" fill="#fff"/><circle cx="455" cy="286" r="5.500" fill="#fff"/><ellipse cx="350" cy="322" rx="14" ry="9" fill="#ff9db1"/><ellipse cx="474" cy="322" rx="14" ry="9" fill="#ff9db1"/></g>
+  <path d="M390 318c8 28 36 28 44 0z" fill="#ff5d7d"/>
+  <!-- tàu MPO: thân vuông, cánh pin dài -->
+  <g transform="rotate(-10 212 330)">
+    <path d="M120 318h48v26h-48zM40 302h84v56H40z" fill="#6fb1ff"/><path d="M68 302v56M96 302v56M40 330h84" fill="none" stroke-width="4"/>
+    <rect x="164" y="278" width="100" height="100" rx="20" fill="#fff"/><path d="M164 350h100v8c0 12-8 20-20 20h-60c-12 0-20-8-20-20z" fill="#ff7d98"/>
+    <path d="M214 278v-24" fill="none"/><path d="M186 236c8 26 48 26 56 0z" fill="#ffcf3f"/>
+    <g stroke="none"><circle cx="196" cy="314" r="9" fill="#1e2142"/><circle cx="234" cy="314" r="9" fill="#1e2142"/><circle cx="199" cy="311" r="3" fill="#fff"/><circle cx="237" cy="311" r="3" fill="#fff"/></g>
+    <path d="M206 330c4 10 14 10 18 0z" fill="#ff5d7d" stroke-width="4"/>
+    <path d="M264 320c18-2 24-14 26-30" fill="none" stroke-width="7"/><circle cx="291" cy="284" r="9" fill="#fff"/>
+  </g>
+  <!-- tàu Mio: hình trống tám cạnh, có ăng ten -->
+  <g transform="rotate(9 640 236)">
+    <path d="M578 226l-62-38M702 226l64-40M578 262l-50 34M702 262l56 36" fill="none" stroke="#fff" stroke-width="5"/>
+    <g fill="#ffcf3f"><circle cx="514" cy="187" r="8"/><circle cx="768" cy="185" r="8"/><circle cx="526" cy="297" r="8"/><circle cx="760" cy="299" r="8"/></g>
+    <path d="M592 194h96l22 24v52l-22 24h-96l-22-24v-52z" fill="#4fd8ae"/><path d="M570 218h140M570 270h140" fill="none" stroke-width="4"/>
+    <path d="M640 194v-22" fill="none"/><circle cx="640" cy="164" r="11" fill="#ff7d98"/>
+    <g stroke="none"><circle cx="620" cy="238" r="9" fill="#1e2142"/><circle cx="660" cy="238" r="9" fill="#1e2142"/><circle cx="623" cy="235" r="3" fill="#fff"/><circle cx="663" cy="235" r="3" fill="#fff"/></g>
+    <path d="M631 250c4 10 14 10 18 0z" fill="#ff5d7d" stroke-width="4"/>
+  </g>
+</svg>
