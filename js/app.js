@@ -175,6 +175,9 @@ function loiChao() {
   return h < 5 || h >= 23 ? `Khuya rồi, ${TEN} ơi!` : `Chào buổi ${h < 11 ? 'sáng' : h < 14 ? 'trưa' : h < 18 ? 'chiều' : 'tối'}, ${TEN}!`;
 }
 const LOI_VET = [
+  `Có chuyện này hay lắm, ${TEN} lại đây Vẹt kể!`,
+  'Vẹt hóng được ba tin nóng, toàn tiếng Anh thôi nha.',
+  'Hóng hớt cũng phải có kiến thức. Đọc thôi!',
   `${TEN} đọc to lên nhé, Vẹt nhại theo!`,
   'Gặp từ lạ thì cứ bấm vào, đừng đoán bừa nha.',
   'Thử nghe một lượt trước rồi hãy đọc xem sao.',
