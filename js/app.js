@@ -170,53 +170,81 @@ const the = x => `<a class="the" href="#bai-${esc(x.id)}" style="${mau(x.cat)}">
 const dong = d => `<h2 class="moc">${ngayViet(d.date)}</h2><ul class="dong">${d.items.map(x => `<li><a href="#bai-${esc(x.id)}" style="${mau(x.cat)}"><img src="${esc(x.img)}" alt="" loading="lazy" width="112" height="70"><div><h3 lang="en">${esc(x.title)}</h3>${nhan(x)}</div></a></li>`).join('')}</ul>`;
 
 /* ---------- Vẹt xưng hô theo ngữ cảnh ----------
-   Trang chủ: vai theo giờ. Trong bài: vai theo chủ đề. Mỗi màn hình chỉ dùng một cách gọi. */
+   Trang chủ: vai theo giờ. Trong bài: vai theo chủ đề. Mỗi màn hình chỉ dùng một cách gọi.
+   loi: câu thường; con: đang học dở; xong: đủ bài trong ngày; chuoi: học nhiều ngày liền. */
 const VAI_GIO = {
   sang: { chao: `Chào buổi sáng, sếp ${TEN}!`,
     co: n => `Báo cáo sếp, ${n} tin hôm nay đã sẵn sàng.`, chua: 'Báo cáo sếp, tin hôm nay chưa về. Sếp xem tạm số mới nhất nhé.',
-    loi: ['Sếp ơi, hôm nay mình chốt KPI ba bài nhé!', 'Có tin nóng, sếp duyệt bài nào trước ạ?', 'Sếp đọc to lên, Vẹt ghi biên bản cho.', 'Từ nào lạ sếp cứ bấm, Vẹt trình nghĩa liền.'],
-    con: n => `Còn ${n} bài nữa là đủ KPI, sếp ơi!`, xong: 'Đủ KPI cả ngày rồi! Sếp làm việc năng suất quá trời.', chuoi: c => `${c} ngày liền không nghỉ buổi nào, sếp chăm dữ!` },
+    loi: ['Sếp ơi, hôm nay mình chốt KPI ba bài nhé!', 'Có tin nóng, sếp duyệt bài nào trước ạ?', 'Sếp đọc to lên, Vẹt ghi biên bản cho.', 'Từ nào lạ sếp cứ bấm, Vẹt trình nghĩa liền.',
+      'Gét gô sếp ơi! Ba bài này mình xử trong một nốt nhạc.', 'Deadline dí thì kệ deadline, sếp cứ bình tĩnh mà slay.', 'Sáng nay aura của sếp cộng một nghìn điểm rồi đó.',
+      'Sếp uống cà phê chưa? Chưa thì làm tạm tí tiếng Anh nha.', 'Họp nhanh với Vẹt không sếp? Toàn tin xịn, no cap.', 'Hôm nay sếp là main character, Vẹt xin làm NPC dẫn đường.'],
+    con: [n => `Còn ${n} bài nữa là đủ KPI, sếp ơi!`, n => `Sắp về đích rồi, ${n} bài nữa là sếp out trình luôn!`],
+    xong: ['Đủ KPI cả ngày rồi! Sếp năng suất quá trời quá đất.', 'Xong sạch sành sanh! Sếp đỉnh nóc, kịch trần, bay phấp phới.'],
+    chuoi: [c => `${c} ngày liền không nghỉ buổi nào, sếp chăm dữ!`, c => `Chuỗi ${c} ngày! Cái này sếp flex được rồi đó.`] },
   trua: { chao: `Mời ngài ${TEN} dùng tin trưa!`,
     co: n => `Hôm nay bếp có ${n} món tin nóng hổi, mời ngài chọn.`, chua: 'Món hôm nay còn trên bếp, mời ngài dùng tạm số mới nhất.',
-    loi: ['Thực đơn trưa có ba món tin, ngài dùng món nào trước ạ?', 'Ngài ăn cơm chưa? Vừa ăn vừa nghe bài cũng được ạ.', 'Từ nào khó nuốt, ngài bấm vào là Vẹt gỡ xương cho.'],
-    con: n => `Còn ${n} món nữa thôi, mời ngài dùng nốt ạ.`, xong: 'Ngài dùng sạch cả thực đơn! Vẹt xin ngả mũ.', chuoi: c => `Khách quen ${c} ngày liền! Ngài được Vẹt xếp bàn VIP.` },
+    loi: ['Thực đơn trưa có ba món tin, ngài dùng món nào trước ạ?', 'Ngài ăn cơm chưa? Vừa ăn vừa nghe bài cũng được ạ.', 'Từ nào khó nuốt, ngài bấm vào là Vẹt gỡ xương cho.',
+      'Tin hôm nay ngon hết nước chấm, mời ngài thử.', 'Món B2 hơi cay, ngài khai vị bằng A2 trước nha.', 'Buồn ngủ hả ngài? Làm một ngụm tiếng Anh cho tỉnh.',
+      'Ngài cứ từ từ nhai, kiến thức không chạy đâu mà lo.', 'Món này over hợp với gu của ngài, Vẹt cam đoan.', 'Quán không lấy tiền, ngài trả bằng sự chăm chỉ là được.'],
+    con: [n => `Còn ${n} món nữa thôi, mời ngài dùng nốt ạ.`, n => `Bỏ dở ${n} món là đầu bếp Vẹt buồn á, ngài ơi.`],
+    xong: ['Ngài dùng sạch cả thực đơn! Vẹt xin ngả mũ.', 'Sạch đĩa! Ngài học mà cuốn quá trời cuốn.'],
+    chuoi: [c => `Khách quen ${c} ngày liền! Ngài được Vẹt xếp bàn VIP.`, c => `${c} ngày liền ghé quán, ngài đúng là keo lỳ!`] },
   chieu: { chao: `Chào buổi chiều, chủ\u00a0nhân ${TEN}!`,
     co: n => `${n} tin hôm nay đang đợi chủ nhân.`, chua: 'Tin hôm nay chưa lên, chủ nhân học tạm số mới nhất nhé.',
-    loi: ['Có chuyện này hay lắm, chủ nhân lại đây Vẹt kể!', 'Chủ nhân đọc to lên nhé, Vẹt nhại theo!', 'Hóng hớt cũng phải có kiến thức. Mời chủ nhân đọc!', 'Chủ nhân tự dịch trong đầu trước, rồi mới bấm nút Dịch nhé.'],
-    con: n => `Còn ${n} bài nữa thôi, chủ nhân cố lên!`, xong: 'Xong hết rồi! Chủ nhân xịn quá, Vẹt đi khoe cả xóm đây.', chuoi: c => `${c} ngày liền rồi đó! Chủ nhân giữ phong độ nha.` },
+    loi: ['Có chuyện này hay lắm, chủ nhân lại đây Vẹt kể!', 'Chủ nhân đọc to lên nhé, Vẹt nhại theo!', 'Hóng hớt cũng phải có kiến thức. Mời chủ nhân đọc!', 'Chủ nhân tự dịch trong đầu trước, rồi mới bấm nút Dịch nhé.',
+      'Chiều nay chill nhẹ ba bài rồi đi chơi nha chủ nhân.', 'Ét o ét! Vẹt ôm cả rổ tin mà chưa có ai hóng cùng.', 'Chủ nhân bấm thử đi, bài nào cũng cuốn xỉu up xỉu down.',
+      'Lướt mạng thì mỏi tay, lướt ba bài này thì giỏi lên nha.', 'Vibe chiều nay hợp học tiếng Anh lắm, chủ nhân tin Vẹt đi.', 'Vẹt hơi vô tri, nhưng tin Vẹt hóng thì có tri thức nha.'],
+    con: [n => `Còn ${n} bài nữa thôi, chủ nhân cố lên!`, n => `Đừng bỏ rơi ${n} bài còn lại, tụi nó overthinking đó chủ nhân.`],
+    xong: ['Xong hết rồi! Chủ nhân xịn quá, Vẹt đi khoe cả xóm đây.', 'Ba bài bay màu! Chủ nhân slay thật sự.'],
+    chuoi: [c => `${c} ngày liền rồi đó! Chủ nhân giữ phong độ nha.`, c => `${c} ngày liền! Chủ nhân kỷ luật vậy ai chơi lại.`] },
   toi: { chao: `Bệ\u00a0hạ ${TEN} giá\u00a0đáo!`,
     co: n => `Khởi bẩm bệ hạ, ${n} tấu chương hôm nay đã dâng lên.`, chua: 'Khởi bẩm bệ hạ, tin hôm nay chưa về tới. Mời bệ hạ xem số mới nhất.',
-    loi: ['Thần Vẹt xin dâng ba tin nóng, mời bệ hạ ngự lãm.', 'Từ nào làm khó bệ hạ, bấm vào là thần xử ngay.', 'Bệ hạ đọc to lên, thần xin nhại theo!', 'Bệ hạ muốn phê bài nào trước ạ?'],
-    con: n => `Còn ${n} tấu chương nữa thôi, bệ hạ ơi!`, xong: 'Bệ hạ phê xong hết tấu chương rồi! Thần phục sát đất.', chuoi: c => `${c} ngày liền thiết triều, bệ hạ đúng là minh quân!` },
+    loi: ['Thần Vẹt xin dâng ba tin nóng, mời bệ hạ ngự lãm.', 'Từ nào làm khó bệ hạ, bấm vào là thần xử ngay.', 'Bệ hạ đọc to lên, thần xin nhại theo!', 'Bệ hạ muốn phê bài nào trước ạ?',
+      'Tấu chương hôm nay hơi cháy, xin bệ hạ giữ bình tĩnh.', 'Bệ hạ cứ học, vụ rửa chén để thần thưa với mẫu hậu.', 'Khí chất đế vương này mà đi thi là đề run trước.',
+      'Thần nghe đồn tối nay bệ hạ định out trình cả lớp.', 'Bệ hạ mà skip bài hôm nay là thần xỉu ngang đó.', 'Cả triều đình im lặng, chờ nghe bệ hạ đọc tiếng Anh.'],
+    con: [n => `Còn ${n} tấu chương nữa thôi, bệ hạ ơi!`, n => `${n} tấu chương đang quỳ ngoài điện chờ bệ hạ duyệt.`],
+    xong: ['Bệ hạ phê xong hết tấu chương rồi! Thần phục sát đất.', 'Thiên hạ thái bình! Ba bài đã quy hàng bệ hạ.'],
+    chuoi: [c => `${c} ngày liền thiết triều, bệ hạ đúng là minh quân!`, c => `${c} ngày chưa trốn buổi nào, bệ hạ uy tín quá.`] },
   khuya: { chao: `Khuya rồi, nàng ${TEN} ơi!`,
     co: n => `${n} tin hôm nay vẫn ở đây, mai nàng đọc cũng chưa muộn.`, chua: 'Tin ngày mới chưa về. Nàng cứ ngủ đi, sáng dậy là có.',
-    loi: ['Nàng đọc một bài ngắn thôi rồi đi ngủ nhé.', 'Thức khuya hại da lắm nàng ơi, mai học tiếp nha.', 'Nghe một bài cho dễ ngủ rồi tắt máy nha nàng.'],
-    con: n => `${n} bài còn lại để mai cũng được, nàng ngủ sớm nha.`, xong: 'Nàng học xong hết rồi. Ngủ ngon nhé!', chuoi: c => `${c} ngày liền rồi, nàng chăm ghê. Giờ thì đi ngủ nha.` }
+    loi: ['Nàng đọc một bài ngắn thôi rồi đi ngủ nhé.', 'Thức khuya hại da lắm nàng ơi, mai học tiếp nha.', 'Nghe một bài cho dễ ngủ rồi tắt máy nha nàng.',
+      'Nàng ơi, đề thi còn đó, nhan sắc thì phải giữ.', 'Giờ này còn học là chăm quá mức cho phép rồi đó nàng.', 'Đừng overthinking nữa nàng, ngủ một giấc là chữa lành liền.',
+      'Não nàng cần sạc pin rồi, đi ngủ nha.', 'Nàng ngủ ngon, Vẹt thức canh mấy từ vựng cho.'],
+    con: [n => `${n} bài còn lại để mai cũng được, nàng ngủ sớm nha.`, n => `${n} bài kia không chạy mất đâu, nàng đi ngủ trước đi.`],
+    xong: ['Nàng học xong hết rồi. Ngủ ngon nhé!', 'Quá keo! Giờ nàng tắt máy rồi ngủ thật ngon nha.'],
+    chuoi: [c => `${c} ngày liền rồi, nàng chăm ghê. Giờ thì đi ngủ nha.`, c => `Chuỗi ${c} ngày vẫn cháy, nàng yên tâm đi ngủ.`] }
 };
 const vaiGio = () => { const h = new Date().getHours(); return VAI_GIO[h < 5 || h >= 23 ? 'khuya' : h < 11 ? 'sang' : h < 14 ? 'trua' : h < 18 ? 'chieu' : 'toi'] };
-let soLoi = Math.floor(Date.now() / 864e5);
-const loiThuong = v => v.loi[soLoi % v.loi.length];
+let soLoi = Math.floor(Math.random() * 1000); // mỗi lần mở trang một câu khác
+const lay = ds => ds[soLoi % ds.length];
+const xao = ds => ds.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const ngau = ds => ds[Math.floor(Math.random() * ds.length)];
 function loiVet(v, xong, tongBai) {
   const c = chuoiNgay();
-  return xong === tongBai ? v.xong : xong ? v.con(tongBai - xong) : c >= 2 ? v.chuoi(c) : loiThuong(v);
+  return xong === tongBai ? lay(v.xong) : xong ? lay(v.con)(tongBai - xong) : c >= 2 ? lay(v.chuoi)(c) : lay(v.loi);
 }
 
-// [cách gọi, lời mời làm bài tập, lời khen trọn điểm]
+// goi: cách gọi; moi: mời làm bài tập; khen: trọn điểm
 const VAI_BAI = {
-  'am-nhac': ['idol', 'Mời idol lên sân khấu!', 'Idol chiếm trọn spotlight rồi!'],
-  'lich-su': ['bệ hạ', 'Mời bệ hạ lâm triều!', 'Bệ hạ vạn tuế!'],
-  'van-hoc': ['nàng', 'Mời nàng cầm bút!', 'Nàng vừa có nhan sắc vừa có học thức!'],
-  'khoa-hoc': ['sếp', 'Mời sếp vào phòng thí nghiệm!', 'Trong lòng Vẹt, sếp có giải Nobel rồi!'],
-  'cong-nghe': ['sếp', 'Mời sếp khởi động máy!', 'Sếp chạy mượt, không một lỗi nào!'],
-  'the-gioi': ['chủ nhân', 'Mời chủ nhân lên đường!', 'Chủ nhân đi khắp năm châu mà không lạc câu nào!'],
-  'viet-nam': ['chủ nhân', 'Mời chủ nhân vào việc!', 'Chủ nhân làm rạng danh cả xóm rồi!']
+  'am-nhac': { goi: 'idol', moi: ['Mời idol lên sân khấu!', 'Idol comeback với bài tập nào!'], khen: ['Idol chiếm trọn spotlight rồi!', 'Idol all-kill bảng xếp hạng rồi!'] },
+  'lich-su': { goi: 'bệ hạ', moi: ['Mời bệ hạ lâm triều!', 'Đề bài xin yết kiến bệ hạ!'], khen: ['Bệ hạ vạn tuế!', 'Bệ hạ thống nhất giang sơn rồi!'] },
+  'van-hoc': { goi: 'nàng', moi: ['Mời nàng cầm bút!', 'Nàng viết tiếp câu chuyện nhé!'], khen: ['Nàng vừa có nhan sắc vừa có học thức!', 'Nàng đúng chuẩn main character của cuốn sách!'] },
+  'khoa-hoc': { goi: 'sếp', moi: ['Mời sếp vào phòng thí nghiệm!', 'Sếp khởi động não chút nha!'], khen: ['Trong lòng Vẹt, sếp có giải Nobel rồi!', 'IQ của sếp bay khỏi quỹ đạo rồi!'] },
+  'cong-nghe': { goi: 'sếp', moi: ['Mời sếp khởi động máy!', 'Sếp nạp dữ liệu nào!'], khen: ['Sếp chạy mượt, không một lỗi nào!', 'Sếp vừa lên bản cập nhật xịn nhất!'] },
+  'the-gioi': { goi: 'chủ nhân', moi: ['Mời chủ nhân lên đường!', 'Gét gô, chủ nhân ơi!'], khen: ['Chủ nhân đi khắp năm châu mà không lạc câu nào!', 'Chủ nhân đúng chuẩn công dân toàn cầu!'] },
+  'viet-nam': { goi: 'chủ nhân', moi: ['Mời chủ nhân vào việc!', 'Quẩy thôi, chủ nhân ơi!'], khen: ['Chủ nhân làm rạng danh cả xóm rồi!', 'Chủ nhân đỉnh nóc, kịch trần, bay phấp phới!'] }
 };
 const vaiBai = () => VAI_BAI[BAI.cat] || VAI_BAI['the-gioi'];
+// Câu chữa sai luôn đứng trước ", đáp án là ..."
+const DUNG = ['Chuẩn luôn!', 'Đúng rồi, quá mượt!', 'Chính xác, đỉnh!', 'Slay! Đúng rồi.', 'Lụm! Đúng luôn.', 'Đúng rồi, aura cộng một trăm!', 'Quá keo, chính xác!', 'Đúng, no cap!', 'Ăn điểm ngọt xớt!', 'Đúng luôn, câu này không có cửa!'];
+const SAI = ['Chưa đúng', 'Hơi lệch sóng rồi', 'Chưa phải câu này', 'Bị gài nhẹ rồi', 'Cú lừa đó', 'Trượt vỏ chuối rồi', 'Khum phải rồi', 'Câu này lươn ghê', 'Sai chiến thuật xíu', 'Xỉu ngang, chưa đúng'];
+const NHO = ['Lụm!', 'Não xịn!', 'Dính luôn!', 'Quá keo!', 'Dễ ợt!', 'Slay!'];
+const QUEN = ['Không sao, lát gặp lại nó.', 'Từ này lì ghê, lát xử tiếp.', 'Cho nó nợ một lượt.', 'Quên thì học lại, chill thôi.'];
 function loiKetQua(s, t) {
-  const [goi, , khen] = vaiBai();
-  if (s === t) return `Trọn điểm! ${khen} Lưu vài từ mới rồi sang bài tiếp theo thôi.`;
-  if (s >= t * .7) return `Ngon lành, ${goi} ơi! Xem lại phần giải thích của câu sai nữa là chắc kèo.`;
-  return `Không sao đâu ${goi} ơi, sai bây giờ còn hơn sai lúc thi. Đọc lại bài một lượt, bật bản dịch những câu còn vướng rồi làm lại nhé.`;
+  const { goi, khen } = vaiBai(), Goi = goi[0].toUpperCase() + goi.slice(1);
+  if (s === t) return `Trọn điểm! ${ngau(khen)} Lưu vài từ mới rồi sang bài tiếp theo thôi.`;
+  if (s >= t * .7) return ngau([`Ngon lành, ${goi} ơi! Xem lại phần giải thích của câu sai nữa là chắc kèo.`, `${Goi} hơi bị cháy! Đọc nốt giải thích của câu sai là out trình luôn.`, `Keo đó ${goi} ơi! Hiểu nốt mấy câu sai là hết đường bị gài.`]);
+  return ngau([`Không sao đâu ${goi} ơi, sai bây giờ còn hơn sai lúc thi.`, `Flop nhẹ một bài thôi, ${goi} comeback liền.`, `Bài này hơi khó chiều, ${goi} đừng buồn.`]) + ' Đọc lại bài một lượt, bật bản dịch những câu còn vướng rồi làm lại nhé.';
 }
 
 function veGoc() {
@@ -229,6 +257,7 @@ function veGoc() {
 
 function veNha() {
   const d = MUC_LUC[0], xong = d.items.filter(x => XONG[x.id]).length, on = canOn().length, homNay = d.date === ngayMay(), v = vaiGio();
+  soLoi++;
   const cu = MUC_LUC.slice(1, 4);
   trang.innerHTML = `<section class="hero"><div class="wrap"><div>
       <p class="ngay">${homNay ? '' : 'Bài mới nhất: '}${ngayViet(d.date)}</p>
@@ -238,7 +267,7 @@ function veNha() {
     </div><div class="vet"><p class="loi" id="loi" aria-live="polite">${loiVet(v, xong, d.items.length)}</p><button type="button" id="vet" aria-label="Xem Vẹt nói câu khác"><img src="images/vet.svg" alt="Chú vẹt đeo tai nghe đang đọc báo" width="330" height="330"></button></div></div></section>
     <section class="wrap khu"><div class="the-luoi">${d.items.map(the).join('')}</div></section>
     ${veGoc()}
-    ${on ? `<section class="nhac"><div class="wrap"><div><h2>${on} từ đang chờ ôn</h2><p>Ôn bằng thẻ lật, mỗi từ chỉ vài giây.</p></div><a class="nut" href="#on-tap">Ôn ngay</a></div></section>` : ''}
+    ${on ? `<section class="nhac"><div class="wrap"><div><h2>${on} từ đang chờ ôn</h2><p>Ôn bằng thẻ lật, mỗi từ chỉ vài giây. Để lâu là tụi nó dỗi đó.</p></div><a class="nut" href="#on-tap">Ôn ngay</a></div></section>` : ''}
     ${cu.length ? `<section class="wrap khu"><h2>Những ngày trước</h2>${cu.map(dong).join('')}<a class="nut" href="#kho">Xem tất cả bài cũ</a></section>` : ''}`;
 }
 function veKho() {
@@ -280,7 +309,7 @@ async function veBai(id) {
     </div>
     <aside class="ds-tu"><h2>${Object.keys(b.vocab).length} từ trong bài</h2><ul>${Object.entries(b.vocab).map(([k, v]) => `<li><button type="button" data-tu="${k}"><b lang="en">${esc(v.word)}</b><small>${esc(v.vi)}</small></button></li>`).join('')}</ul>
       <button class="nut chinh" type="button" id="luu-het">${icon('sao')}Lưu tất cả</button></aside></div>
-    <section class="bt"><div class="wrap"><h2>Bài tập</h2><p>${b.quiz.length} câu trắc nghiệm theo dạng đề tốt nghiệp THPT, chọn là biết đúng sai ngay. ${vaiBai()[1]}</p><div id="cac-cau"></div></div></section>
+    <section class="bt"><div class="wrap"><h2>Bài tập</h2><p>${b.quiz.length} câu trắc nghiệm theo dạng đề tốt nghiệp THPT, chọn là biết đúng sai ngay. ${ngau(vaiBai().moi)}</p><div id="cac-cau"></div></div></section>
     <div class="wrap nguon"><b>Nguồn tin</b><ul>${b.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>${s.date ? ` (${esc(s.date)})` : ''}</li>`).join('')}</ul></div>
   </article>`;
   veMay(); veChon(); veQuiz();
@@ -297,9 +326,10 @@ function dich(cau, mo) {
 }
 
 /* ---------- Bài tập ---------- */
-let traLoi = [];
+let traLoi = [], khenQ = [], saiQ = [], lien = 0;
 function veQuiz() {
   traLoi = BAI.quiz.map(() => null);
+  khenQ = xao(DUNG); saiQ = xao(SAI); lien = 0; // xáo để không lặp câu trong một bài
   $('#cac-cau').innerHTML = BAI.quiz.map((q, i) => `<div class="cauhoi" data-q="${i}"><p class="dang-bai">Câu ${i + 1}. ${esc(q.type)}</p><p class="hoi" lang="en">${esc(q.q)}</p>
     <div class="dapan" lang="en">${q.options.map((o, j) => `<button type="button" data-chon="${j}"><b>${'ABCD'[j]}</b><span>${esc(o)}</span></button>`).join('')}</div>
     <div class="giai" role="status" hidden></div></div>`).join('') + '<div class="ketqua" id="ketqua" hidden></div>';
@@ -307,14 +337,14 @@ function veQuiz() {
 function chonDapAn(nut) {
   const o = nut.closest('.cauhoi'), i = +o.dataset.q, j = +nut.dataset.chon, q = BAI.quiz[i], dung = j === q.answer;
   if (traLoi[i] !== null) return;
-  traLoi[i] = dung;
+  traLoi[i] = dung; lien = dung ? lien + 1 : 0;
   $$('.dapan button', o).forEach((b, k) => {
     b.disabled = true;
     if (k === q.answer) { b.classList.add('dung'); b.insertAdjacentHTML('beforeend', icon('dung-roi')) }
     else if (k === j) { b.classList.add('sai'); b.insertAdjacentHTML('beforeend', icon('dong')) }
   });
   const g = $('.giai', o);
-  g.hidden = false; g.innerHTML = `<b>${dung ? ['Chuẩn luôn!', 'Đúng rồi, quá mượt!', 'Chính xác, đỉnh!'][i % 3] : `${['Chưa đúng', 'Hơi lệch sóng rồi', 'Chưa phải câu này'][i % 3]}, đáp án là ${'ABCD'[q.answer]}.`}</b> ${esc(q.why)}`;
+  g.hidden = false; g.innerHTML = `<b>${dung ? (lien > 2 ? `Combo ${lien} câu liền! ` : '') + khenQ[i % khenQ.length] : `${saiQ[i % saiQ.length]}, đáp án là ${'ABCD'[q.answer]}.`}</b> ${esc(q.why)}`;
   if (traLoi.includes(null)) return;
   const s = traLoi.filter(Boolean).length, t = traLoi.length, k = $('#ketqua');
   XONG[BAI.id] = { s, t, at: Date.now() }; store.set('xong', XONG); ghiHoc();
@@ -332,18 +362,18 @@ function veSo() {
       <button class="tron" type="button" data-xoa="${esc(k)}" aria-label="Bỏ từ ${esc(v.word)}">${icon('dong')}</button></li>`).join('')}</ul>`
       : `<div class="trong"><img src="images/vet.svg" alt="" width="190" height="190"><h2>Sổ còn trống, thưa chủ nhân</h2><p>Khi đọc bài, bấm vào từ được tô màu rồi chọn "Lưu vào sổ từ".</p><a class="nut chinh" href="#home">Đọc bài hôm nay</a></div>`}</section>`;
 }
-let hang = [], lat = false, tong = 0;
+let hang = [], lat = false, tong = 0, phanUng = '';
 function moOn(het) {
   hang = (het ? Object.values(SO) : canOn()).map(v => khoa(v)).sort(() => Math.random() - .5);
-  tong = hang.length; lat = false; veThe();
+  tong = hang.length; lat = false; phanUng = ''; veThe();
 }
 function veThe() {
   const v = SO[hang[0]];
   if (!v) {
-    trang.innerHTML = `<section class="wrap on"><div class="trong"><img src="images/vet.svg" alt="" width="190" height="190"><h1>${tong ? 'Ôn xong rồi, trí nhớ của chủ nhân xịn thật!' : 'Hôm nay không có từ nào đến hạn'}</h1><p>${tong ? 'Từ nào nhớ tốt sẽ quay lại sau vài ngày, đúng lúc sắp quên.' : 'Chủ nhân đọc thêm bài và lưu từ mới nhé.'}</p><a class="nut chinh" href="#home">Về trang chủ</a><a class="nut" href="#so-tu">Mở sổ từ</a></div></section>`;
+    trang.innerHTML = `<section class="wrap on"><div class="trong"><img src="images/vet.svg" alt="" width="190" height="190"><h1>${tong ? ngau(['Ôn xong rồi, trí nhớ của chủ nhân xịn thật!', 'Sạch thẻ! Não chủ nhân còn chỗ cho cả cuốn từ điển.', 'Ôn xong! Chủ nhân đúng là máy nhớ từ vựng.']) : 'Hôm nay không có từ nào đến hạn'}</h1><p>${tong ? 'Từ nào nhớ tốt sẽ quay lại sau vài ngày, đúng lúc sắp quên.' : 'Chủ nhân đọc thêm bài và lưu từ mới nhé.'}</p><a class="nut chinh" href="#home">Về trang chủ</a><a class="nut" href="#so-tu">Mở sổ từ</a></div></section>`;
     return;
   }
-  trang.innerHTML = `<section class="wrap on"><p>Còn ${hang.length} thẻ</p>
+  trang.innerHTML = `<section class="wrap on"><p>${phanUng} Còn ${hang.length} thẻ</p>
     <button class="lat ${lat ? 'sau' : ''}" type="button" id="lat">${lat
       ? `<span class="nghia">${esc(v.vi)}</span><span>${esc(v.pos)}</span><span lang="en">${esc(v.ex)}</span><small>${esc(v.exVi)}</small>`
       : `<strong lang="en">${esc(v.word)}</strong><span class="ipa">${esc(v.us)}</span><small>Nhớ nghĩa chưa? Bấm để lật thẻ</small>`}</button>
@@ -356,6 +386,7 @@ function chamThe(nho) {
   v.due = Date.now() + CACH[v.box] * NGAY_MS;
   if (!nho) hang.push(k);
   luuSo(); if (!hang.length) ghiHoc();
+  phanUng = ngau(nho ? NHO : QUEN);
   lat = false; veThe();
   ($('#lat') || trang).focus({ preventScroll: true });
 }
@@ -372,7 +403,7 @@ document.addEventListener('click', e => {
   else if ((x = tim('[data-so]'))) moTu(x, SO[x.dataset.so]);
   else if (tim('#luu-tu')) {
     const k = khoa(tuDangMo);
-    if (SO[k]) { delete SO[k]; bao('Đã bỏ khỏi sổ từ') } else { themTu(tuDangMo); bao('Đã lưu vào sổ từ') }
+    if (SO[k]) { delete SO[k]; bao('Đã bỏ khỏi sổ từ') } else { themTu(tuDangMo); bao(ngau(['Lụm! Đã lưu vào sổ từ', 'Đã lưu, từ này hết đường chạy', 'Đã lưu vào sổ từ, quá keo'])) }
     luuSo(); veNutLuu();
     if (location.hash === '#so-tu') { dongTu(false); veSo() }
   }
@@ -390,7 +421,7 @@ document.addEventListener('click', e => {
   else if (tim('#dich-het')) { const mo = $$('.cau .vi').some(v => v.hidden); $$('.cau').forEach(c => dich(c, mo)) }
   else if (tim('[data-dich]') || (tim('.cau .en') && getSelection().isCollapsed)) dich(tim('.cau'));
   else if ((x = tim('[data-chon]'))) chonDapAn(x);
-  else if (tim('#vet')) { soLoi++; $('#loi').textContent = loiThuong(vaiGio()) }
+  else if (tim('#vet')) { soLoi++; $('#loi').textContent = lay(vaiGio().loi) }
   else if (tim('#lam-lai')) { veQuiz(); $('.bt').scrollIntoView({ behavior: 'smooth' }) }
   else if (tim('#lat')) { lat = !lat; veThe(); $('#lat').focus({ preventScroll: true }) }
   else if ((x = tim('[data-nho]'))) chamThe(x.dataset.nho === '1');
