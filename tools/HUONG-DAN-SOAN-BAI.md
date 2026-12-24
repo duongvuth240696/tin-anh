@@ -1,6 +1,12 @@
 # Hướng dẫn soạn bài mỗi ngày
 
-Trang dành cho học sinh lớp 12 Việt Nam ôn thi tốt nghiệp THPT môn tiếng Anh. Mỗi ngày thêm **3 bài**, theo đúng thứ tự mức **A2, B1, B2**.
+Trang làm riêng cho **Thu Trang**, đang ôn thi tốt nghiệp THPT môn tiếng Anh.
+
+- Phần giải thích đáp án viết thân thiện, gọi người học là "em".
+- Thỉnh thoảng (khoảng một bài mỗi tuần) có thể đặt tên Trang cho nhân vật trong hội thoại bài tập hoặc câu ví dụ. Không đưa tên vào bản tin, vì bản tin là chuyện có thật.
+- Trang web công khai, nên ngoài tên "Thu Trang" không ghi thêm họ, trường, lớp, nơi ở, ngày sinh hay ảnh của em, và không ghi thông tin của người nhà.
+
+Mỗi ngày thêm **3 bài**, theo đúng thứ tự mức **A2, B1, B2**.
 
 ## 1. Chọn tin
 

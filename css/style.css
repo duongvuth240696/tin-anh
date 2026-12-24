@@ -59,12 +59,17 @@ nav b { min-width: 24px; padding: 1px 7px; border-radius: 99px; background: var(
 
 /* Trang chủ */
 .hero { background: var(--hero); border-bottom: 2.5px solid var(--line); overflow: clip }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); align-items: end; gap: 24px }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 450px); align-items: end; gap: 24px }
 .hero .wrap > div { padding-block: 44px 48px; align-self: center }
 .hero h1 { font-size: clamp(34px, 5.4vw, 52px); font-weight: 800 }
 .hero p { margin-top: 12px; font-size: 18px; max-width: 34em }
 .hero .ngay { margin: 0 0 8px; font-weight: 600; font-size: 16px }
-.hero img { width: 100%; align-self: end; margin: 18px 0 -6px }
+.hero .vet { display: flex; align-items: flex-end; gap: 16px; padding: 18px 0 0; align-self: end }
+.hero .vet button { flex: none; width: 270px; padding: 0; border: 0; background: none; line-height: 0 }
+.hero .vet button:hover img { transform: rotate(-3deg) }
+.hero .vet img { width: 100%; margin-bottom: -6px; transition: transform .2s; transform-origin: 50% 100% }
+.loi { position: relative; flex: 1; margin: 0 0 120px !important; padding: 14px 16px; border: 2.5px solid var(--on); border-radius: 20px; background: #fff; color: var(--on); font-size: 16px !important; font-weight: 600; line-height: 1.4; text-wrap: balance }
+.loi::after { content: ""; position: absolute; right: -11px; bottom: 22px; width: 17px; height: 17px; border: solid var(--on); border-width: 2.5px 2.5px 0 0; background: #fff; transform: rotate(45deg) }
 .tiendo { display: flex; align-items: center; gap: 10px; margin-top: 22px; font-weight: 600; flex-wrap: wrap }
 .tiendo i { width: 46px; height: 16px; border: 2.5px solid var(--line); border-radius: 99px; background: var(--hero2) }
 .tiendo i.xong { background: var(--mint) }
@@ -82,6 +87,15 @@ nav b { min-width: 24px; padding: 1px 7px; border-radius: 99px; background: var(
 .nhan span { padding: 2px 12px; border-radius: 99px; font-size: 14px; font-weight: 600; background: var(--soft) }
 .nhan .chude { background: var(--mau); color: var(--on) }
 .nhan .xong { background: var(--good) }
+
+.goc { border-top: 2.5px solid var(--line); background: var(--soft) }
+.goc h2 { font-size: clamp(26px, 3.4vw, 34px) }
+.goc .wrap { padding-block: 34px 38px }
+.goc dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0 0 }
+.goc dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 16px 18px; border: 2.5px solid var(--line); border-radius: 20px; background: var(--o); color: var(--on) }
+.goc dt { font-weight: 600; line-height: 1.35 }
+.goc dd { margin: 0; font: 800 44px/1.05 var(--title) }
+.goc dd small { font-size: 24px }
 
 .nhac { background: var(--mint); color: var(--on); border-block: 2.5px solid var(--line) }
 .nhac .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-block: 28px }
@@ -204,6 +218,7 @@ nav b { min-width: 24px; padding: 1px 7px; border-radius: 99px; background: var(
 #bao.hien { transform: translate(-50%, 0); opacity: 1 }
 footer { border-top: 2.5px solid var(--line); padding-block: 24px; font-size: 14px; color: var(--mute) }
 footer p + p { margin-top: 4px }
+footer .tang { margin-bottom: 8px; font-weight: 600; font-size: 16px; color: var(--ink) }
 
 @media (max-width: 999px) {
   .hai { grid-template-columns: minmax(0, 1fr); gap: 20px }
@@ -219,7 +234,10 @@ footer p + p { margin-top: 4px }
   html { scroll-padding-top: 130px }
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 0 }
   .hero .wrap > div { padding-block: 28px 0 }
-  .hero img { width: 170px; justify-self: end; margin-top: 6px }
+  .hero .vet { padding: 14px 0 0 !important }
+  .hero .vet button { width: 165px }
+  .loi { margin-bottom: 62px !important; padding: 11px 13px; font-size: 15px !important }
+  .goc dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
   .dau-bai { grid-template-columns: minmax(0, 1fr); gap: 18px }
   .dau-bai .anh { order: -1 }
 }
