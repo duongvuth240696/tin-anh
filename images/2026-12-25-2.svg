@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#1e2142" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="500" fill="#3b2f7d" stroke="none"/>
+  <g stroke="none"><circle cx="400" cy="230" r="250" fill="#4b3c99"/><circle cx="400" cy="230" r="170" fill="#6350b8"/></g>
+  <!-- mưa -->
+  <g fill="none" stroke="#a9b8ff" stroke-width="5"><path d="M50 60l-8 24M130 130l-8 24M310 40l-8 24M560 50l-8 24M690 150l-8 24M760 60l-8 24M270 150l-8 24M530 150l-8 24M36 200l-8 24M770 220l-8 24M620 30l-8 24"/></g>
+  <!-- nhà cổ hai bên -->
+  <path d="M-10 210h170v170H-10z" fill="#ffc94d"/><path d="M640 220h170v160H640z" fill="#ffb347"/>
+  <path d="M-10 170h150l44 48H-10z" fill="#c9553d"/><path d="M660 180h150v48H616z" fill="#c9553d"/>
+  <path d="M20 172v44M56 172l6 44M92 172l12 44M126 172l20 44M690 182l-12 44M726 182l-6 44M764 182v44" fill="none" stroke-width="4"/>
+  <path d="M30 380v-86c0-30 50-30 50 0v86zM722 380v-80c0-30 50-30 50 0v80z" fill="#7a4a2e"/><path d="M55 272v108M747 278v102" fill="none" stroke-width="4"/>
+  <path d="M104 270h36v46h-36zM662 276h36v44h-36z" fill="#fff0b8"/><path d="M122 270v46M680 276v44" fill="none" stroke-width="4"/>
+  <!-- dây treo đèn -->
+  <path d="M150 150C280 60 520 60 650 160" fill="none"/>
+  <!-- đèn cá chép -->
+  <path d="M214 112v18" fill="none"/>
+  <path d="M258 168c24-24 40-28 48-22-6 12-6 30 2 46-14 4-32-4-50-20z" fill="#ffcf3f"/>
+  <path d="M146 168c14-34 46-44 72-38 26 6 40 24 50 40-14 22-36 40-66 40-30-2-48-20-56-42z" fill="#ff7a4d"/>
+  <path d="M196 132c8-18 30-20 44-8l-6 16z" fill="#ffcf3f"/>
+  <path d="M206 142c12 18 12 38 0 58M226 152c8 12 8 24 0 38" fill="none" stroke-width="4"/>
+  <circle cx="174" cy="162" r="8" fill="#1e2142" stroke="none"/><circle cx="177" cy="159" r="3" fill="#fff" stroke="none"/><path d="M158 182c8 6 16 6 22 0" fill="none"/>
+  <!-- đèn con mực phát sáng -->
+  <path d="M592 118v10" fill="none"/>
+  <circle cx="590" cy="200" r="84" fill="#7fe9ff" opacity=".28" stroke="none"/>
+  <path d="M562 226c-10 22-4 34-14 50M578 230c-6 22 2 34-4 54M602 230c6 22-2 34 4 54M618 226c10 22 4 34 14 50" fill="none" stroke-width="15"/><path d="M562 226c-10 22-4 34-14 50M578 230c-6 22 2 34-4 54M602 230c6 22-2 34 4 54M618 226c10 22 4 34 14 50" fill="none" stroke="#7fe9ff" stroke-width="6"/>
+  <path d="M556 156l-26 26 28 8zM624 156l26 26-28 8z" fill="#b8f4ff"/>
+  <path d="M590 122c26 22 38 52 36 104-12 14-60 14-72 0-2-52 10-82 36-104z" fill="#7fe9ff"/>
+  <g stroke="none"><circle cx="576" cy="194" r="8" fill="#1e2142"/><circle cx="604" cy="194" r="8" fill="#1e2142"/><circle cx="579" cy="191" r="3" fill="#fff"/><circle cx="607" cy="191" r="3" fill="#fff"/><ellipse cx="564" cy="208" rx="7" ry="5" fill="#ff9db1"/><ellipse cx="616" cy="208" rx="7" ry="5" fill="#ff9db1"/></g><path d="M582 206c4 10 12 10 16 0z" fill="#ff5d7d" stroke-width="4"/>
+  <!-- sông -->
+  <path d="M-10 378h820v132H-10z" fill="#23598f"/>
+  <g stroke="none" opacity=".6"><path d="M330 440h140l-20 60h-100z" fill="#ff7d6b"/><path d="M160 396h80l-10 60h-60z" fill="#ffb35c"/><path d="M556 396h72l-10 64h-52z" fill="#7fe9ff"/></g>
+  <g fill="none" stroke="#9fd0f5"><path d="M40 420c14-10 26-10 40 0s26 10 40 0"/><path d="M660 430c14-10 26-10 40 0s26 10 40 0"/><path d="M90 470c14-10 26-10 40 0s26 10 40 0"/><path d="M600 480c14-10 26-10 40 0s26 10 40 0"/></g>
+  <g transform="translate(0 24)">
+  <!-- ô che mưa, nan tre như đèn gấp -->
+  <path d="M458 340V130" fill="none" stroke-width="14"/><path d="M458 340V130" fill="none" stroke="#e0a45c" stroke-width="5"/>
+  <path d="M270 158c20-76 84-112 146-112s126 36 146 112c-20-14-38-14-52 0-14-14-32-14-46 0-16-14-80-14-96 0-14-14-32-14-46 0-14-14-32-14-52 0z" fill="#ffcf3f"/>
+  <path d="M416 46c-34 26-48 66-48 110M416 46c34 26 48 66 48 110M416 46c-54 20-84 62-92 110M416 46c54 20 84 62 92 110" fill="none" stroke-width="4"/><path d="M416 46v-14" fill="none"/>
+  <!-- thân đèn lồng đỏ -->
+  <rect x="352" y="176" width="86" height="18" rx="7" fill="#ffcf3f"/><rect x="352" y="334" width="86" height="18" rx="7" fill="#ffcf3f"/>
+  <path d="M356 194h78c44 30 54 104 0 140h-78c-54-36-44-110 0-140z" fill="#ff4f5e"/>
+  <path d="M374 194c-34 40-34 100 0 140M416 194c34 40 34 100 0 140" fill="none" stroke="#c92f48" stroke-width="4"/>
+  <g stroke="none"><circle cx="370" cy="254" r="12" fill="#1e2142"/><circle cx="420" cy="254" r="12" fill="#1e2142"/><circle cx="374" cy="249" r="4.500" fill="#fff"/><circle cx="424" cy="249" r="4.500" fill="#fff"/><ellipse cx="348" cy="280" rx="11" ry="7" fill="#ffb0a8"/><ellipse cx="442" cy="280" rx="11" ry="7" fill="#ffb0a8"/></g>
+  <path d="M382 276c6 20 20 20 26 0z" fill="#fff"/>
+  <path d="M448 296c10 2 14-2 14-10" fill="none" stroke-width="8"/><circle cx="460" cy="284" r="9" fill="#ff4f5e"/>
+  <!-- mái chèo -->
+  <path d="M334 300l-24-10M322 270l-66 172" fill="none" stroke-width="9"/><path d="M262 408l-22 54c-4 14 14 20 20 8l22-54z" fill="#c98243"/><circle cx="310" cy="290" r="9" fill="#ff4f5e"/>
+  </g>
+  <!-- thuyền -->
+  <path d="M236 366c40 14 280 14 328 0-8 44-34 70-70 70H306c-36 0-62-26-70-70z" fill="#c98243"/><path d="M256 398c60 10 230 10 288 0" fill="none" stroke-width="4"/>
+  <!-- hoa đăng -->
+  <g><path d="M112 440c-10-16-4-24 4-28 4 6 8 8 12 8 4-8 8-14 12-18 4 4 8 10 12 18 4 0 8-2 12-8 8 4 14 12 4 28z" fill="#ff9db8"/><circle cx="140" cy="426" r="5" fill="#ffe48a" stroke-width="3"/><path d="M660 470c-10-16-4-24 4-28 4 6 8 8 12 8 4-8 8-14 12-18 4 4 8 10 12 18 4 0 8-2 12-8 8 4 14 12 4 28z" fill="#ff9db8"/><circle cx="688" cy="456" r="5" fill="#ffe48a" stroke-width="3"/></g>
+</svg>

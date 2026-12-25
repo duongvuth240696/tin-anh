@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#1e2142" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="500" fill="#7fd0f5" stroke="none"/>
+  <g stroke="none">
+    <circle cx="400" cy="230" r="230" fill="#a5e0fa"/><circle cx="400" cy="230" r="160" fill="#c9effd"/>
+    <path d="M0 330l120-130 90 90 80-70 130 130H0z" fill="#5fb2e0"/><path d="M430 350l130-140 80 80 70-60 90 90v60H430z" fill="#5fb2e0"/>
+    <path d="M120 200l-34 37 22-4 14 14 16-12 18 2zM560 210l-36 39 24-4 14 12 16-12 18 3z" fill="#fff"/>
+  </g>
+  <!-- rừng thông phủ tuyết -->
+  <g fill="#1fa777">
+    <path d="M96 190l56 160H40z"/><path d="M704 176l60 174H644z"/><path d="M196 250l40 104h-80z"/><path d="M610 256l38 98h-76z"/>
+  </g>
+  <g fill="#fff" stroke-width="4">
+    <path d="M96 190l22 62c-10 8-16-4-24 4-8 6-14-4-20-4z"/><path d="M704 176l23 66c-10 8-16-4-24 4-8 6-15-4-22-4z"/><path d="M196 250l15 40c-8 6-12-2-17 3-5 4-9-2-13-3z"/><path d="M610 256l14 38c-8 6-11-2-16 3-5 4-8-2-12-3z"/>
+  </g>
+  <!-- nền tuyết -->
+  <path d="M-10 350c120-40 240-20 400-12s300-30 420 0v172H-10z" fill="#fff"/>
+  <path d="M0 440c160-30 300 10 460-6s240-20 340 0v66H0z" fill="#dff3fd" stroke="none"/>
+  <!-- thân gấu -->
+  <path d="M286 420c-16-90 30-150 114-150s130 60 114 150c-40 30-188 30-228 0z" fill="#a8683c"/>
+  <path d="M340 424c-8-66 18-100 60-100s68 34 60 100c-30 14-90 14-120 0z" fill="#dba671" stroke="none"/>
+  <!-- chân sau -->
+  <ellipse cx="300" cy="424" rx="52" ry="42" fill="#a8683c"/><ellipse cx="500" cy="424" rx="52" ry="42" fill="#a8683c"/>
+  <g fill="#f3b8a0" stroke="none"><ellipse cx="300" cy="434" rx="22" ry="17"/><circle cx="274" cy="410" r="8"/><circle cx="300" cy="402" r="8"/><circle cx="326" cy="410" r="8"/><ellipse cx="500" cy="434" rx="22" ry="17"/><circle cx="474" cy="410" r="8"/><circle cx="500" cy="402" r="8"/><circle cx="526" cy="410" r="8"/></g>
+  <!-- tay giơ -->
+  <path d="M302 330c-40-6-72-34-80-70-4-22 24-34 38-14 14 24 34 36 62 42z" fill="#a8683c"/>
+  <path d="M498 330c40-6 72-34 80-70 4-22-24-34-38-14-14 24-34 36-62 42z" fill="#a8683c"/>
+  <!-- tuyết tung -->
+  <path d="M204 232c-6-20 14-32 28-22 10-14 34-6 32 12 12 8 6 26-10 24-16 8-46 4-50-14z" fill="#fff"/>
+  <path d="M536 222c-2-18 22-26 32-12 14-10 34 2 28 22-4 18-34 22-50 14-16 2-22-16-10-24z" fill="#fff"/>
+  <!-- đầu -->
+  <circle cx="314" cy="110" r="36" fill="#a8683c"/><circle cx="486" cy="110" r="36" fill="#a8683c"/><circle cx="314" cy="112" r="17" fill="#f3b8a0" stroke-width="4"/><circle cx="486" cy="112" r="17" fill="#f3b8a0" stroke-width="4"/>
+  <path d="M400 78c74 0 120 48 120 112s-50 108-120 108-120-44-120-108S326 78 400 78z" fill="#b87545"/>
+  <path d="M320 110c-10-30 24-50 46-36 14-26 58-22 66 2 26-10 56 8 48 34-14 16-30 2-42 8-14 12-28-2-42 4-14 8-26-4-38 0-14 6-32 2-38-12z" fill="#fff"/>
+  <ellipse cx="400" cy="232" rx="62" ry="48" fill="#f0c796"/>
+  <g stroke="none"><circle cx="346" cy="178" r="15" fill="#1e2142"/><circle cx="454" cy="178" r="15" fill="#1e2142"/><circle cx="351" cy="172" r="5.500" fill="#fff"/><circle cx="459" cy="172" r="5.500" fill="#fff"/><ellipse cx="318" cy="214" rx="17" ry="11" fill="#ff9d8a"/><ellipse cx="482" cy="214" rx="17" ry="11" fill="#ff9d8a"/></g>
+  <path d="M376 238c6 34 42 34 48 0z" fill="#ff5d7d"/><path d="M400 222v16M372 238h56" fill="none"/>
+  <ellipse cx="400" cy="212" rx="22" ry="15" fill="#1e2142"/>
+  <path d="M374 208c-6-18 12-26 24-18 10-10 32-4 28 16-10 8-18-2-26 2-8 6-18 6-26 0z" fill="#fff"/>
+  <!-- bí ngô -->
+  <path d="M632 382c-6-14 0-22 12-26" fill="none" stroke-width="13"/><path d="M632 382c-6-14 0-22 12-26" fill="none" stroke="#1fa777" stroke-width="5"/>
+  <ellipse cx="600" cy="420" rx="32" ry="38" fill="#ff9f43"/><ellipse cx="664" cy="420" rx="32" ry="38" fill="#ff9f43"/><ellipse cx="632" cy="420" rx="34" ry="42" fill="#ffb35c"/>
+  <g stroke="none" fill="#1e2142"><circle cx="620" cy="414" r="6"/><circle cx="645" cy="414" r="6"/></g><path d="M624 426c4 10 14 10 18 0z" fill="#fff" stroke-width="4"/>
+  <!-- dấu chân gấu -->
+  <g fill="#a9d9ef" stroke="none"><ellipse cx="90" cy="410" rx="16" ry="12"/><circle cx="74" cy="394" r="5"/><circle cx="90" cy="390" r="5"/><circle cx="106" cy="394" r="5"/><ellipse cx="166" cy="456" rx="16" ry="12"/><circle cx="150" cy="440" r="5"/><circle cx="166" cy="436" r="5"/><circle cx="182" cy="440" r="5"/></g>
+  <!-- tuyết rơi -->
+  <g fill="#fff" stroke="none"><circle cx="50" cy="60" r="8"/><circle cx="150" cy="110" r="6"/><circle cx="220" cy="44" r="9"/><circle cx="30" cy="170" r="6"/><circle cx="250" cy="160" r="6"/><circle cx="560" cy="60" r="8"/><circle cx="640" cy="120" r="6"/><circle cx="740" cy="70" r="9"/><circle cx="770" cy="160" r="6"/><circle cx="560" cy="150" r="6"/><circle cx="680" cy="36" r="5"/><circle cx="110" cy="30" r="5"/></g>
+</svg>
