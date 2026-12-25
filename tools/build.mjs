@@ -11,6 +11,15 @@ const CHU_DE = ['am-nhac', 'lich-su', 'khoa-hoc', 'cong-nghe', 'the-gioi', 'viet
 const MUC = ['A2', 'B1', 'B2'];
 const MAU_TU = /\[([^\]]+)\]\(([^)]+)\)/g;
 const loi = [], nhac = [];
+const TU_NGAY = '2026-12-26'; // từ ngày này bài phải gắn chủ đề thi và đủ cụm từ
+const NHOM = /\((collocation|phrasal verb|prepositional phrase|idiom|verb pattern)\)/;
+
+// 30 chủ đề từ vựng hay ra thi
+let deThi = [];
+try {
+  deThi = JSON.parse(readFileSync(join(goc, 'data', 'chu-de.js'), 'utf8').trim().replace(/^setTopics\(/, '').replace(/\);?$/, ''));
+  if (deThi.length !== 30 || deThi.some((t, i) => t.n !== i + 1 || !t.en || !t.vi || !/^https:\/\//.test(t.bao?.url) || !(t.tu?.length >= 8))) loi.push('chu-de.js: phải đủ 30 chủ đề, mỗi chủ đề có báo gốc và ít nhất 8 từ');
+} catch (e) { loi.push('chu-de.js: ' + e.message) }
 
 // File bài là addDay({JSON}); đọc bằng JSON.parse, không chạy mã trong file
 function doc(ten) {
@@ -28,7 +37,11 @@ for (const f of files) {
 
 if (process.argv.includes('--recent')) {
   for (const { d } of ngay.slice(0, 14)) for (const x of d.items)
-    console.log(`${d.date} | ${x.level} | ${x.cat} | ${x.title}\n    từ: ${Object.values(x.vocab).map(v => v.word).join(', ')}`);
+    console.log(`${d.date} | ${x.level} | ${x.cat} | chủ đề ${x.topic || '?'} | ${x.title}\n    từ: ${Object.values(x.vocab).map(v => v.word).join(', ')}`);
+  const dem = deThi.map(t => { const b = ngay.filter(({ d }) => d.items.some(x => x.topic === t.n)); return { t, so: b.length, cuoi: b[0]?.d.date || '' } });
+  dem.sort((a, b) => a.so - b.so || a.cuoi.localeCompare(b.cuoi) || a.t.n - b.t.n);
+  console.log(`\nCHỦ ĐỀ THI: đã có bài cho ${dem.filter(x => x.so).length}/30. Ưu tiên từ trên xuống:`);
+  for (const { t, so, cuoi } of dem) console.log(`  ${t.n}. ${t.en} (${t.vi}): ${so ? `${so} bài, gần nhất ${cuoi}` : 'chưa có bài'}`);
   process.exit(0);
 }
 
@@ -39,6 +52,7 @@ for (const { f, d, v } of ngay) {
   if (d.items?.length !== 3) bao('ngày', 'phải có đúng 3 bài');
   if (String(d.items?.map(x => x.level)) !== String(MUC)) bao('ngày', 'thứ tự mức phải là A2, B1, B2');
   if (new Set(d.items?.map(x => x.cat)).size !== d.items?.length) nhac.push(`${f}: có hai bài trùng chủ đề`);
+  if (d.date >= TU_NGAY && new Set(d.items?.map(x => x.topic)).size !== 3) bao('ngày', 'ba bài phải thuộc ba chủ đề thi khác nhau');
   const items = [];
   (d.items || []).forEach((x, n) => {
     const id = `${d.date}-${n + 1}`, b = t => bao(id, t);
@@ -73,6 +87,12 @@ for (const { f, d, v } of ngay) {
       for (const m of ['uk', 'us']) if (t[m] && !/^\/.+\/$/.test(t[m])) b(`phiên âm của "${k}" phải nằm giữa hai dấu /`);
     }
     if (Object.keys(x.vocab).length < 8) b('cần ít nhất 8 từ');
+    if (x.topic !== undefined || d.date >= TU_NGAY) if (!deThi[x.topic - 1]) b('topic phải là số từ 1 đến 30 trong data/chu-de.js');
+    if (d.date >= TU_NGAY) {
+      const cum = Object.values(x.vocab).map(t => t.pos?.match(NHOM)?.[1]).filter(Boolean);
+      if (Object.keys(x.vocab).length < 14) b(`mới có ${Object.keys(x.vocab).length} từ, cần 14 đến 16`);
+      if (cum.length < 6 || new Set(cum).size < 3) b(`mới có ${cum.length} cụm từ thuộc ${new Set(cum).size} nhóm, cần ít nhất 6 cụm thuộc 3 nhóm`);
+    }
     const words = cau.map(c => c.en.replace(MAU_TU, '$1')).join(' ').split(/\s+/).filter(t => /[\p{L}\d]/u.test(t)).length;
     if (words < 140 || words > 225) b(`dài ${words} từ, nên trong khoảng 150 đến 200`);
 
@@ -88,7 +108,7 @@ for (const { f, d, v } of ngay) {
 
     if (!x.sources?.length) b('thiếu nguồn');
     for (const s of x.sources || []) if (!/^https:\/\//.test(s.url)) b(`nguồn phải là https: ${s.url}`);
-    items.push({ id, title: x.title, cat: x.cat, level: x.level, img: x.img, words, quiz: x.quiz.length });
+    items.push({ id, title: x.title, cat: x.cat, topic: x.topic, level: x.level, img: x.img, words, quiz: x.quiz.length });
   });
   muc.push({ date: d.date, v, items });
 }

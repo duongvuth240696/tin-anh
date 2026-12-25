@@ -36,6 +36,8 @@ const NGAY = {};
 let MUC_LUC = [];
 window.addDay = d => { NGAY[d.date] = d };
 window.setIndex = a => { MUC_LUC = a };
+let DE_THI = []; // 30 chủ đề từ vựng hay ra thi, bài ghi số thứ tự ở trường topic
+window.setTopics = a => { DE_THI = a };
 const nap = src => new Promise((ok, loi) => {
   const s = document.createElement('script');
   s.src = src; s.onload = ok; s.onerror = () => loi(new Error('Không tải được ' + src));
@@ -113,7 +115,8 @@ function veSoLuong() {
   const n = Object.keys(SO).length, b = $('#so-luong');
   b.hidden = !n; b.textContent = n;
 }
-const themTu = v => { SO[khoa(v)] ??= { ...v, box: 0, due: Date.now(), at: Date.now() } };
+// Từ lưu từ trang Chủ đề chỉ có nghĩa; gặp lại trong bài thì được bổ sung phiên âm, ví dụ mà vẫn giữ lịch ôn
+const themTu = v => { SO[khoa(v)] = { ...v, ...(SO[khoa(v)] || { box: 0, due: Date.now(), at: Date.now() }) } };
 
 /* ---------- Bảng giải thích từ ---------- */
 let tuDangMo = null, tuEl = null;
@@ -127,10 +130,10 @@ function moTu(el, v) {
       <button class="tron" type="button" data-doc="${esc(v.word)}" aria-label="Nghe từ này">${icon('loa')}</button>
       <button class="tron" type="button" data-dong aria-label="Đóng">${icon('dong')}</button></header>
     <table>${hang('Nghĩa', `<span class="nghia">${esc(v.vi)}</span>`)}
-      ${hang('Loại từ', esc(v.pos))}${hang('Phát âm', am)}
-      ${hang('Định nghĩa', `<span lang="en">${esc(v.def)}</span>`)}
+      ${hang('Loại từ', esc(v.pos))}${hang('Phát âm', v.us && am)}
+      ${hang('Định nghĩa', v.def && `<span lang="en">${esc(v.def)}</span>`)}
       ${hang('Cách dùng', esc(v.use))}
-      ${hang('Ví dụ', `<span lang="en">${esc(v.ex)}</span><em>${esc(v.exVi)}</em>`)}
+      ${hang('Ví dụ', v.ex && `<span lang="en">${esc(v.ex)}</span><em>${esc(v.exVi)}</em>`)}
       ${hang('Liên quan', esc(v.fam))}</table>
     <div class="chan"><button class="nut" type="button" id="luu-tu"></button></div>`;
   veNutLuu();
@@ -164,7 +167,7 @@ function dongTu(traFocus = true) {
 }
 
 /* ---------- Trang chủ, bài cũ ---------- */
-const nhan = x => `<div class="nhan"><span class="chude">${chuDe(x.cat)[0]}</span><span>Mức ${esc(x.level)}</span>${XONG[x.id] ? `<span class="xong">Đúng ${XONG[x.id].s}/${XONG[x.id].t}</span>` : ''}</div>`;
+const nhan = x => `<div class="nhan"><span class="chude">${chuDe(x.cat)[0]}</span><span>Mức ${esc(x.level)}</span>${DE_THI[x.topic - 1] ? `<span lang="en">${esc(DE_THI[x.topic - 1].en)}</span>` : ''}${XONG[x.id] ? `<span class="xong">Đúng ${XONG[x.id].s}/${XONG[x.id].t}</span>` : ''}</div>`;
 const the = x => `<a class="the" href="#bai-${esc(x.id)}" style="${mau(x.cat)}"><img src="${esc(x.img)}" alt="" width="800" height="500">
   <div>${nhan(x)}<h3 lang="en">${esc(x.title)}</h3><p class="cuoi">${x.words} từ, ${x.quiz} câu bài tập</p></div></a>`;
 const dong = d => `<h2 class="moc">${ngayViet(d.date)}</h2><ul class="dong">${d.items.map(x => `<li><a href="#bai-${esc(x.id)}" style="${mau(x.cat)}"><img src="${esc(x.img)}" alt="" loading="lazy" width="112" height="70"><div><h3 lang="en">${esc(x.title)}</h3>${nhan(x)}</div></a></li>`).join('')}</ul>`;
@@ -272,6 +275,23 @@ function veNha() {
 }
 function veKho() {
   trang.innerHTML = `<section class="wrap khu"><div class="dau"><h1>Tất cả bài đã đăng</h1></div>${MUC_LUC.map(dong).join('')}</section>`;
+}
+
+/* ---------- 30 chủ đề hay ra thi ---------- */
+const NHOM = { c: 'cụm cố định', p: 'cụm động từ', g: 'cụm giới từ', i: 'thành ngữ', v: 'cấu trúc động từ' };
+const DO_KHO = ['', 'dễ đọc', 'vừa sức', 'thử thách'];
+function veChuDe() {
+  if (!DE_THI.length) throw new Error('Chưa tải được danh sách chủ đề');
+  const bai = MUC_LUC.flatMap(d => d.items), co = new Set(bai.map(x => x.topic).filter(Boolean)).size;
+  trang.innerHTML = `<section class="wrap khu"><div class="dau"><h1>30 chủ đề hay ra thi</h1></div>
+    <p class="dan">Đây là 30 chủ đề từ vựng trong sách ôn của chủ nhân. Mỗi chủ đề có một bài báo gốc bằng tiếng Anh, kèm các từ và cụm từ lấy từ chính bài đó. Bài mới mỗi ngày cũng đi theo danh sách này, hiện đã có bài cho ${co}/30 chủ đề.</p>
+    <div class="cds">${DE_THI.map(t => {
+      const b = bai.filter(x => x.topic === t.n), [y, m] = t.bao.date.split('-');
+      return `<details class="cd"><summary><b>${t.n}</b><span><strong lang="en">${esc(t.en)}</strong>${esc(t.vi)}</span>${b.length ? `<i>${b.length} bài</i>` : ''}</summary><div>
+        ${b.length ? `<h3>Bài trên trang này</h3><ul class="bai-cd">${b.map(x => `<li><a href="#bai-${esc(x.id)}" lang="en">${esc(x.title)}</a> (${esc(x.level)})</li>`).join('')}</ul>` : ''}
+        <h3>Báo gốc nên đọc</h3><p><a href="${esc(t.bao.url)}" target="_blank" rel="noopener noreferrer" lang="en">${esc(t.bao.title)}</a><br><small>${esc(t.bao.src)}, ${+m}/${y}, ${DO_KHO[t.bao.kho]}</small></p>
+        <h3>${t.tu.length} từ và cụm từ trong bài báo</h3><ul class="tu-cd">${t.tu.map(([w, vi, k]) => `<li><button class="tron" type="button" data-doc="${esc(w)}" aria-label="Nghe ${esc(w)}">${icon('loa')}</button><p><b lang="en">${esc(w)}</b>${k ? ` <small>${NHOM[k]}</small>` : ''}<br>${esc(vi)}</p></li>`).join('')}</ul>
+        <button class="nut chinh" type="button" data-luu-cd="${t.n}">${icon('sao')}Lưu cả ${t.tu.length} từ vào sổ</button></div></details>` }).join('')}</div></section>`;
 }
 
 /* ---------- Bài đọc ---------- */
@@ -409,7 +429,11 @@ document.addEventListener('click', e => {
   }
   else if (tim('#luu-het')) {
     const moi = Object.values(BAI.vocab).filter(v => !SO[khoa(v)]);
-    moi.forEach(themTu); luuSo(); bao(moi.length ? `Đã lưu thêm ${moi.length} từ` : 'Các từ này đã có trong sổ');
+    Object.values(BAI.vocab).forEach(themTu); luuSo(); bao(moi.length ? `Đã lưu thêm ${moi.length} từ` : 'Các từ này đã có trong sổ');
+  }
+  else if ((x = tim('[data-luu-cd]'))) {
+    const ds = DE_THI[x.dataset.luuCd - 1].tu.map(([word, vi, k]) => ({ word, vi, pos: NHOM[k] || 'từ vựng' })), moi = ds.filter(v => !SO[khoa(v)]).length;
+    ds.forEach(themTu); luuSo(); bao(moi ? `Lụm ${moi} từ vào sổ rồi nha` : 'Các từ này đã có trong sổ');
   }
   else if ((x = tim('[data-xoa]'))) { delete SO[x.dataset.xoa]; luuSo(); veSo(); bao('Đã bỏ khỏi sổ từ') }
   else if ((x = tim('[data-nghe]'))) { may.chay = false; veMay(); const c = x.closest('.cau'); c.classList.add('dang'); doc(may.cau[+c.dataset.i], () => c.classList.remove('dang')) }
@@ -452,6 +476,7 @@ async function di() {
     if (!MUC_LUC.length) throw new Error('Chưa có bài nào');
     if (h.startsWith('bai-')) await veBai(h.slice(4));
     else if (h === 'kho') veKho();
+    else if (h === 'chu-de') veChuDe();
     else if (h === 'so-tu') veSo();
     else if (h === 'on-tap' || h === 'on-het') moOn(h === 'on-het');
     else veNha();
@@ -464,5 +489,5 @@ async function di() {
 addEventListener('hashchange', di);
 veNen(); veSoLuong();
 // Đổi tham số mỗi 10 phút để không bị kẹt mục lục cũ trong bộ nhớ đệm
-nap('data/index.js?t=' + Math.floor(Date.now() / 6e5)).catch(console.error).then(di);
+Promise.all(['index', 'chu-de'].map(f => nap(`data/${f}.js?t=${Math.floor(Date.now() / 6e5)}`).catch(console.error))).then(di);
 }

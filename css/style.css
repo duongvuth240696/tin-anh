@@ -110,6 +110,31 @@ nav b { min-width: 24px; padding: 1px 7px; border-radius: 99px; background: var(
 .dong h3 { font-size: 20px; margin-bottom: 6px }
 .moc { font: 700 20px/1.2 var(--title); margin: 0 0 12px }
 
+/* 30 chủ đề hay ra thi */
+.dan { max-width: 46em; margin-bottom: 24px; font-size: 17px }
+.cds { columns: 2; column-gap: 20px }
+.cd { break-inside: avoid; margin-bottom: 14px; border: 2.5px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden }
+.cd summary { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 16px 8px 10px; cursor: pointer; list-style: none }
+.cd summary::-webkit-details-marker { display: none }
+.cd summary:hover { background: var(--soft) }
+.cd summary > b { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--yellow); color: var(--on); font: 800 22px/1 var(--title) }
+.cd summary > span { flex: 1; line-height: 1.35; color: var(--mute) }
+.cd summary strong { display: block; font: 700 21px/1.2 var(--title); color: var(--ink) }
+.cd summary i { padding: 2px 12px; border-radius: 99px; background: var(--good); font-style: normal; font-size: 14px; font-weight: 600; white-space: nowrap }
+.cd[open] summary { background: var(--yellow); color: var(--on) }
+.cd[open] summary :is(span, strong, i) { color: var(--on) }
+.cd[open] summary > b, .cd[open] summary i { background: #fff }
+.cd > div { padding: 16px 18px 22px }
+.cd h3 { margin: 0 0 6px; font-size: 18px }
+.cd ul { list-style: none; margin: 0 0 18px; padding: 0 }
+.cd > div > p { margin-bottom: 18px }
+.cd a { font-weight: 600; text-underline-offset: 3px }
+.cd small { font-size: 14px; color: var(--mute) }
+.tu-cd small { white-space: nowrap }
+.tu-cd li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1.5px solid var(--soft); line-height: 1.45 }
+.tu-cd .tron { width: 44px; height: 44px; border-color: transparent; background: none }
+.tu-cd .tron:hover { background: var(--soft) }
+
 /* Bài đọc */
 .lui { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-top: 14px; font-weight: 600; text-decoration: none }
 .dau-bai { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-block: 8px 30px }
@@ -227,7 +252,8 @@ footer .tang { margin-bottom: 8px; font-weight: 600; font-size: 16px; color: var
 @media (max-width: 760px) {
   .top .wrap { flex-wrap: wrap; gap: 0 10px; padding-block: 8px }
   nav { order: 3; width: 100%; justify-content: space-between }
-  nav a { padding: 0 12px }
+  nav a { padding: 0 10px; font-size: 15px }
+  .cds { columns: 1 }
   .top { position: static }
   .nghe { top: 0 }
   .nghe .thongtin { flex: 1 1 120px }
