@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#1e2142" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="500" fill="#8d7be8" stroke="none"/>
+  <!-- giấy dán tường -->
+  <g fill="#a091f0" stroke="none"><path d="M40 0h50v400H40zM160 0h50v400h-50zM590 0h50v400h-50zM710 0h50v400h-50z"/></g>
+  <!-- cửa sổ -->
+  <path d="M290 310V130c0-140 220-140 220 0v180z" fill="#fff"/>
+  <path d="M308 296V132c0-114 184-114 184 0v164z" fill="#bdeaff"/>
+  <path d="M308 296v-50c40-40 80-30 100-6 26-28 60-26 84-4v60z" fill="#6fd08c"/>
+  <circle cx="452" cy="118" r="24" fill="#ffd23f"/>
+  <path d="M400 48v248M308 170h184" fill="none" stroke-width="11"/><path d="M400 48v248M308 170h184" fill="none" stroke="#fff" stroke-width="4"/>
+  <path d="M270 306h260v22H270z" fill="#fff"/>
+  <!-- bàn -->
+  <path d="M-10 396h820v114H-10z" fill="#c9824a"/><path d="M-10 432h820M60 470h180M420 476h240" fill="none" stroke="#a5642f" stroke-width="6"/>
+  <!-- lông bút lớn -->
+  <path d="M236 200c-30-70-20-150 60-186 10 70-4 140-44 188z" fill="#ff7d98"/><path d="M242 214c4-70 18-130 46-176M254 142l28-14M250 170l24-12M240 130l-10-16" fill="none" stroke-width="4"/>
+  <!-- lọ mực lớn -->
+  <path d="M196 216h92v34c50 14 74 46 74 92 0 50-20 74-60 74H182c-40 0-60-24-60-74 0-46 24-78 74-92z" fill="#3a4bb0"/>
+  <rect x="182" y="200" width="120" height="28" rx="12" fill="#ffd23f"/>
+  <path d="M146 330c2-28 16-46 40-56" fill="none" stroke="#7d8df0" stroke-width="9"/>
+  <!-- kính, mặt -->
+  <circle cx="206" cy="320" r="32" fill="#fff"/><circle cx="282" cy="320" r="32" fill="#fff"/><path d="M238 316c4-5 8-5 12 0" fill="none"/>
+  <g stroke="none"><circle cx="212" cy="322" r="13" fill="#1e2142"/><circle cx="288" cy="322" r="13" fill="#1e2142"/><circle cx="216" cy="317" r="5" fill="#fff"/><circle cx="292" cy="317" r="5" fill="#fff"/><ellipse cx="172" cy="362" rx="15" ry="9" fill="#ff9db4"/><ellipse cx="316" cy="362" rx="15" ry="9" fill="#ff9db4"/></g>
+  <path d="M222 364c8 28 36 28 44 0z" fill="#ff5d7d"/>
+  <!-- khăn cổ ren -->
+  <path d="M188 236c10 18 26 18 32 4 8 16 26 16 32 0 8 14 26 14 34-6l-2 24c-30 12-66 12-96 0z" fill="#fff" stroke-width="4"/>
+  <!-- lá thư đang trao -->
+  <path d="M356 352c24 4 34-4 46-14" fill="none" stroke-width="24"/><path d="M356 352c24 4 34-4 46-14" fill="none" stroke="#3a4bb0" stroke-width="14"/>
+  <g transform="rotate(-8 460 320)">
+    <rect x="394" y="270" width="132" height="94" rx="6" fill="#fff6dc"/>
+    <path d="M394 274l66 48 66-48" fill="none"/>
+    <path d="M460 338c-22-16-20-36-4-34l4 5 4-5c16-2 18 18-4 34z" fill="#e8394f"/>
+  </g>
+  <!-- lông bút nhỏ -->
+  <path d="M620 272c-6-40 10-80 50-92 0 40-14 74-38 96z" fill="#ffd23f"/><path d="M624 284c6-36 18-62 34-84" fill="none" stroke-width="4"/>
+  <!-- lọ mực nhỏ -->
+  <path d="M594 288h60v22c32 10 48 30 48 58 0 34-14 48-40 48h-76c-26 0-40-14-40-48 0-28 16-48 48-58z" fill="#2fb8a0"/>
+  <rect x="584" y="276" width="80" height="22" rx="10" fill="#ff7d98"/>
+  <g stroke="none"><circle cx="600" cy="348" r="13" fill="#1e2142"/><circle cx="650" cy="348" r="13" fill="#1e2142"/><circle cx="596" cy="343" r="5" fill="#fff"/><circle cx="646" cy="343" r="5" fill="#fff"/><ellipse cx="578" cy="368" rx="11" ry="7" fill="#ff9db4"/><ellipse cx="672" cy="368" rx="11" ry="7" fill="#ff9db4"/></g>
+  <path d="M612 362c5 18 21 18 26 0z" fill="#ff5d7d"/>
+  <path d="M554 360c-12 0-20-6-26-16" fill="none" stroke-width="20"/><path d="M554 360c-12 0-20-6-26-16" fill="none" stroke="#2fb8a0" stroke-width="10"/>
+  <!-- vở của cô bé -->
+  <path d="M640 394l82-14 14 72-82 14z" fill="#ffb35c"/><path d="M658 412l48-8M661 428l36-6" fill="none" stroke="#fff" stroke-width="6"/>
+  <!-- tách trà -->
+  <path d="M40 416h70c0 34-12 46-35 46s-35-12-35-46z" fill="#fff"/><path d="M110 424c22-4 22 24-4 24M62 398c-8-12 8-16 0-28M86 398c-8-12 8-16 0-28" fill="none"/>
+  <path d="M52 436c8 6 14 6 22 0s14-6 24 0" fill="none" stroke="#ff7d98"/>
+  <!-- giọt mực, sao -->
+  <path d="M440 446c-12 14-10 26 2 26s14-12-2-26z" fill="#3a4bb0" stroke-width="4"/>
+  <g fill="#fff" stroke="none"><path d="M130 90l7 16 16 7-16 7-7 16-7-16-16-7 16-7zM680 90l7 16 16 7-16 7-7 16-7-16-16-7 16-7zM556 196l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/></g>
+</svg>

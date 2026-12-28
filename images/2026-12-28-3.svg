@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#1e2142" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="500" fill="#5cc8f2" stroke="none"/>
+  <!-- giấy kẻ ô như bản vẽ -->
+  <path d="M0 60h800M0 120h800M0 180h800M0 240h800M0 300h800M0 360h800M0 420h800M60 0v500M140 0v500M220 0v500M300 0v500M380 0v500M460 0v500M540 0v500M620 0v500M700 0v500" fill="none" stroke="#7dd6f7" stroke-width="4"/>
+  <circle cx="400" cy="170" r="120" fill="#a8e5fb" stroke="none"/>
+  <g fill="#fff" stroke="none"><path d="M330 90c0-20 28-26 36-8 10-24 50-18 50 8 24-4 30 26 8 30h-86c-20 0-22-24-8-30z"/><path d="M40 70c0-16 22-20 28-6 8-18 38-14 40 6 18-4 24 20 6 24H46c-16 0-18-18-6-24z"/></g>
+  <!-- vách đá trái -->
+  <path d="M-10 330h290c12 0 16 12 10 22l-22 34 14 34-30 90H-10z" fill="#ff9f5a"/><path d="M-10 330h290c12 0 16 12 10 22-20 14-40-6-60 8-24 14-50-10-76 4-28 12-52-10-80 2-30 10-54-6-84 2z" fill="#4fc27a"/>
+  <path d="M60 420h50M150 456h60M190 402h34" fill="none" stroke="#d9743a" stroke-width="7"/>
+  <!-- vách đá phải -->
+  <path d="M810 330H530c-12 0-16 12-10 22l20 38-14 30 34 90h250z" fill="#ff9f5a"/><path d="M810 330H530c-12 0-16 12-10 22 20 14 40-6 62 8 24 14 48-10 76 4 26 12 50-10 78 2 26 8 50-6 74 0z" fill="#4fc27a"/>
+  <path d="M600 420h54M700 456h56M590 470h34" fill="none" stroke="#d9743a" stroke-width="7"/>
+  <!-- mây dưới vực -->
+  <path d="M286 510c-14-34 20-54 42-36 12-34 62-34 72-4 22-26 66-14 66 14 28-8 48 8 40 26z" fill="#fff"/>
+  <!-- thước làm cầu -->
+  <g transform="rotate(-7 390 306)">
+    <rect x="232" y="290" width="270" height="38" rx="5" fill="#ffd23f"/>
+    <path d="M254 290v18M276 290v12M298 290v18M320 290v12M342 290v18M364 290v12M386 290v18M408 290v12M430 290v18M452 290v12M474 290v18" fill="none" stroke-width="4"/>
+  </g>
+  <!-- bút chì -->
+  <path d="M142 322l-6 24M192 322l8 24" fill="none" stroke-width="12"/>
+  <path d="M118 130h98v150l-49 50-49-50z" fill="#ff6f91"/>
+  <path d="M118 280c10-12 22-12 32 0 10-12 24-12 34 0 10-12 22-12 32 0l-49 50z" fill="#ffe3bd"/><path d="M152 314l15 16 15-16z" fill="#1e2142"/>
+  <path d="M134 140v124" fill="none" stroke="#ffa9be" stroke-width="9"/>
+  <!-- mũ bảo hộ -->
+  <path d="M104 132c0-90 126-90 126 0z" fill="#ffd23f"/><path d="M152 70c4-10 26-10 30 0v44h-30z" fill="#ffe68a"/><rect x="88" y="122" width="158" height="20" rx="10" fill="#ffd23f"/>
+  <g stroke="none"><circle cx="150" cy="184" r="13" fill="#1e2142"/><circle cx="194" cy="184" r="13" fill="#1e2142"/><circle cx="155" cy="179" r="5" fill="#fff"/><circle cx="199" cy="179" r="5" fill="#fff"/><ellipse cx="134" cy="208" rx="11" ry="7" fill="#ffc4d2"/><ellipse cx="205" cy="208" rx="9" ry="7" fill="#ffc4d2"/></g>
+  <path d="M156 206c6 24 28 24 34 0z" fill="#b5213f"/>
+  <!-- tay bút chì giữ thước -->
+  <path d="M212 236c30 6 44 26 46 62M120 240c-30 0-44-18-46-44" fill="none" stroke-width="22"/><path d="M212 236c30 6 44 26 46 62M120 240c-30 0-44-18-46-44" fill="none" stroke="#ff6f91" stroke-width="12"/>
+  <circle cx="258" cy="300" r="15" fill="#fff"/><circle cx="74" cy="192" r="15" fill="#fff"/>
+  <!-- bánh răng -->
+  <g fill="#8a7bea">
+    <g><rect x="609" y="118" width="42" height="212" rx="8"/><rect x="609" y="118" width="42" height="212" rx="8" transform="rotate(45 630 224)"/><rect x="609" y="118" width="42" height="212" rx="8" transform="rotate(90 630 224)"/><rect x="609" y="118" width="42" height="212" rx="8" transform="rotate(135 630 224)"/></g>
+    <circle cx="630" cy="224" r="82"/>
+  </g>
+  <circle cx="630" cy="224" r="60" fill="#c5bcff"/>
+  <g stroke="none"><circle cx="606" cy="214" r="13" fill="#1e2142"/><circle cx="654" cy="214" r="13" fill="#1e2142"/><circle cx="602" cy="209" r="5" fill="#fff"/><circle cx="650" cy="209" r="5" fill="#fff"/><ellipse cx="588" cy="236" rx="10" ry="7" fill="#ff9db4"/><ellipse cx="672" cy="236" rx="10" ry="7" fill="#ff9db4"/></g>
+  <path d="M610 236c6 26 34 26 40 0z" fill="#ff5d7d"/>
+  <!-- tay bánh răng vẫy -->
+  <path d="M722 200c24-10 36-34 36-64" fill="none" stroke-width="22"/><path d="M722 200c24-10 36-34 36-64" fill="none" stroke="#8a7bea" stroke-width="12"/><circle cx="758" cy="130" r="16" fill="#fff"/><path d="M728 104c-6-8-6-16 0-24M784 106c8-8 8-16 2-24" fill="none"/>
+  <!-- cờ và dấu cộng -->
+  <path d="M740 330v-70" fill="none"/><path d="M740 260l44 16-44 18z" fill="#ff6f91"/>
+  <g fill="none" stroke="#fff" stroke-width="8"><path d="M300 200h28M314 186v28M470 196h26M478 236l22 22M500 236l-22 22"/></g>
+</svg>
