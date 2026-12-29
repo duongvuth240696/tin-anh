@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#1e2142" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="500" fill="#5cc8f2" stroke="none"/>
+  <!-- tia sáng -->
+  <g fill="#8adcf8" stroke="none"><path d="M400 260L-20 60v-90h120zM400 260L220-20h110zM400 260L470-20h110zM400 260L700-20h120v90zM400 260L820 180v110zM400 260L-20 180v110z"/></g>
+  <!-- rèm -->
+  <path d="M-10-10h130c0 150-30 250-60 420H-10z" fill="#e8394f"/><path d="M810-10H680c0 150 30 250 60 420h70z" fill="#e8394f"/>
+  <path d="M30-10c0 150-6 280-20 420M76-10c0 150-14 280-40 420M770-10c0 150 6 280 20 420M724-10c0 150 14 280 40 420" fill="none" stroke="#b9263f"/>
+  <!-- sân khấu -->
+  <path d="M-10 400h820v110H-10z" fill="#c98243"/><path d="M-10 400h820v24H-10z" fill="#e7a766"/>
+  <path d="M120 424v80M280 424v80M440 424v80M600 424v80" fill="none" stroke="#a3642d"/>
+  <!-- bóng bay số 99 -->
+  <path d="M190 212c10 60-10 110 10 180M262 196c-14 70-50 120-62 196" fill="none" stroke-width="4"/>
+  <ellipse cx="186" cy="146" rx="52" ry="64" fill="#ffd23f"/><ellipse cx="270" cy="130" rx="52" ry="64" fill="#ff8fa8"/>
+  <path d="M178 210h16l-8-10zM262 194h16l-8-10z" fill="#fff"/>
+  <g fill="none" stroke-width="11"><circle cx="186" cy="132" r="17"/><path d="M203 132c2 26-6 42-24 46"/><circle cx="270" cy="116" r="17"/><path d="M287 116c2 26-6 42-24 46"/></g>
+  <path d="M184 390h32v14h-32z" fill="#6f8bff"/>
+  <!-- cụ rùa: chân, đuôi -->
+  <path d="M296 366l-34 14 38 8z" fill="#7ed06c"/>
+  <path d="M318 350h54v44c0 10-54 10-54 0zM446 350h54v44c0 10-54 10-54 0z" fill="#7ed06c"/>
+  <!-- mai -->
+  <path d="M282 362c0-104 60-150 126-150s126 46 126 150c0 14-252 14-252 0z" fill="#2f9e63"/>
+  <path d="M408 214v44M360 290l48-32 48 32v44l-48 28-48-28zM360 290l-52-20M456 290l52-20M360 334l-60 14M456 334l60 14" fill="none" stroke-width="4"/>
+  <path d="M360 290l48-32 48 32v44l-48 28-48-28z" fill="#ffd23f"/>
+  <path d="M278 356c60 18 200 18 260 0v18c-60 16-200 16-260 0z" fill="#f6e3a1"/>
+  <!-- cổ và đầu -->
+  <path d="M500 350c50 0 60-40 56-90l58-4c10 70-20 124-100 124z" fill="#7ed06c"/>
+  <ellipse cx="588" cy="222" rx="74" ry="62" fill="#7ed06c"/>
+  <!-- mũ cử nhân -->
+  <path d="M532 180c20-16 92-20 114-4v-30H532z" fill="#2b3170"/><path d="M588 88l112 40-112 40-112-40z" fill="#3c46a0"/>
+  <path d="M588 128l84 14v44" fill="none" stroke-width="9"/><path d="M588 128l84 14v44" fill="none" stroke="#ffd23f" stroke-width="4"/><path d="M662 184h20l6 30h-32z" fill="#ffd23f"/>
+  <!-- kính, mắt -->
+  <circle cx="566" cy="216" r="25" fill="#fff"/><circle cx="626" cy="216" r="25" fill="#fff"/><path d="M591 214h10M541 212l-20-6" fill="none"/>
+  <g stroke="none"><circle cx="570" cy="218" r="11" fill="#1e2142"/><circle cx="630" cy="218" r="11" fill="#1e2142"/><circle cx="574" cy="213" r="4" fill="#fff"/><circle cx="634" cy="213" r="4" fill="#fff"/><ellipse cx="546" cy="250" rx="12" ry="7" fill="#ffb38a"/><ellipse cx="648" cy="248" rx="10" ry="7" fill="#ffb38a"/></g>
+  <path d="M572 254c10 24 40 24 50 0z" fill="#e8394f"/>
+  <path d="M598 244c-14-10-36-4-44 10 16 6 34 4 44-4 10 8 28 10 44 4-8-14-30-20-44-10z" fill="#fff" stroke-width="4"/>
+  <!-- tay cầm bằng -->
+  <path d="M510 330c30 20 60 16 84-8" fill="none" stroke-width="32"/><path d="M510 330c30 20 60 16 84-8" fill="none" stroke="#7ed06c" stroke-width="22"/>
+  <g transform="rotate(-24 616 312)"><rect x="566" y="294" width="104" height="34" rx="12" fill="#fff6dc"/><path d="M610 294v34M626 294v34" stroke="#e8394f" stroke-width="8"/><path d="M612 328l-8 26 14-8 14 8-8-26z" fill="#e8394f" stroke-width="4"/></g>
+  <!-- rùa cháu -->
+  <path d="M664 382h16v18h-16zM706 382h16v18h-16z" fill="#a8e08a"/><path d="M644 384c0-44 24-62 50-62s48 18 48 62z" fill="#ff9d45"/><path d="M672 340l20 18 22-18M692 358v26" fill="none" stroke-width="4"/>
+  <circle cx="654" cy="350" r="27" fill="#a8e08a"/><g stroke="none"><circle cx="645" cy="346" r="5" fill="#1e2142"/><circle cx="662" cy="346" r="5" fill="#1e2142"/></g><path d="M645 356c4 10 14 10 18 0z" fill="#e8394f" stroke-width="3"/>
+  <!-- hoa giấy -->
+  <g stroke="none"><path d="M330 60l14 6-6 14-14-6zM440 60l12-8 8 12-12 8z" fill="#ffd23f"/><path d="M380 120l14 6-6 14-14-6zM150 280l12-8 8 12-12 8z" fill="#e8394f"/><path d="M450 170l12-8 8 12-12 8zM250 260l14 6-6 14-14-6z" fill="#fff"/><path d="M350 170l12-8 8 12-12 8zM420 26l14 6-6 14-14-6z" fill="#2fbf71"/></g>
+</svg>
