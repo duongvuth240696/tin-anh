@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#1e2142" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="500" fill="#ffd98a" stroke="none"/>
+  <circle cx="640" cy="120" r="58" fill="#ff8f5a"/>
+  <!-- mây -->
+  <g fill="#fff"><path d="M40 130c-8-34 40-44 52-18 20-24 58-6 48 18z"/><path d="M700 210c-6-26 32-34 42-14 16-18 46-4 38 14z"/></g>
+  <!-- máy bay -->
+  <path d="M16 56c40 30 80 38 134 36" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="4 20"/>
+  <g transform="translate(-116 0) rotate(8 370 90)">
+    <path d="M352 76l-26-46h26l50 46z" fill="#6f8bff"/>
+    <path d="M286 88l-20-40h24l24 30z" fill="#6f8bff"/>
+    <path d="M280 96c0-22 40-28 110-28 50 0 74 14 74 30s-24 26-74 26c-70 0-110-6-110-28z" fill="#fff"/>
+    <path d="M360 104l-30 50h28l56-50z" fill="#6f8bff"/>
+    <g stroke="none" fill="#1e2142"><circle cx="418" cy="90" r="6"/><circle cx="442" cy="90" r="6"/></g>
+    <path d="M422 104c4 8 14 8 18 0" fill="none" stroke-width="4"/>
+  </g>
+  <!-- núi đá -->
+  <path d="M-10 330c0-90 20-150 60-152 44-2 40 60 62 70 22 10 34 50 34 82z" fill="#3fae7a"/>
+  <path d="M600 330c4-60 22-92 48-94 20-2 24-60 62-60 50 0 60 60 100 66v88z" fill="#3fae7a"/>
+  <path d="M150 330c0-40 16-74 40-74s38 34 40 74z" fill="#8bd6a4"/><path d="M530 330c0-34 14-58 34-58s34 24 36 58z" fill="#8bd6a4"/>
+  <path d="M40 220c-6 30-4 50-12 80M78 270c4 20 0 30 4 46M700 220c-6 30 2 50-6 80M748 270c2 20-4 30 0 46" fill="none" stroke="#247a53"/>
+  <!-- nước -->
+  <rect x="-10" y="328" width="820" height="190" fill="#36b6d9"/>
+  <path d="M20 370c20-12 40-12 60 0M120 440c20-12 40-12 60 0M660 380c20-12 40-12 60 0M700 450c20-12 40-12 60 0M30 480c20-12 40-12 60 0" fill="none" stroke="#c4f1fb" stroke-width="6"/>
+  <!-- vali vàng bên trái -->
+  <g transform="rotate(-6 268 310)">
+    <path d="M250 262v-24h38v24" fill="none" stroke-width="8"/>
+    <rect x="222" y="260" width="94" height="120" rx="18" fill="#ffd23f"/><path d="M222 350h94" fill="none"/>
+    <g stroke="none"><circle cx="252" cy="300" r="8" fill="#1e2142"/><circle cx="286" cy="300" r="8" fill="#1e2142"/><circle cx="255" cy="297" r="3" fill="#fff"/><circle cx="289" cy="297" r="3" fill="#fff"/></g>
+    <path d="M256 316c4 16 24 16 28 0z" fill="#e8394f" stroke-width="4"/>
+  </g>
+  <!-- vali tím bên phải -->
+  <g transform="rotate(7 516 310)">
+    <path d="M500 266v-24h34v24" fill="none" stroke-width="8"/>
+    <rect x="472" y="264" width="90" height="118" rx="18" fill="#a884f3"/><path d="M472 352h90" fill="none"/>
+    <path d="M488 288c4-10 14-10 18 0M526 288c4-10 14-10 18 0" fill="none"/>
+    <path d="M504 298c4 14 22 14 26 0z" fill="#e8394f" stroke-width="4"/>
+  </g>
+  <!-- vali chính -->
+  <rect x="316" y="196" width="150" height="190" rx="26" fill="#ff6f61"/>
+  <path d="M340 200v180M442 200v180" fill="none" stroke="#c9443c"/>
+  <circle cx="368" cy="254" r="19" fill="#fff"/><circle cx="416" cy="254" r="19" fill="#fff"/>
+  <g stroke="none"><circle cx="371" cy="256" r="9" fill="#1e2142"/><circle cx="419" cy="256" r="9" fill="#1e2142"/><circle cx="374" cy="252" r="3" fill="#fff"/><circle cx="422" cy="252" r="3" fill="#fff"/><ellipse cx="346" cy="282" rx="11" ry="7" fill="#ffb3a8"/><ellipse cx="438" cy="282" rx="11" ry="7" fill="#ffb3a8"/></g>
+  <path d="M370 282c6 28 38 28 44 0z" fill="#8c1f35"/>
+  <!-- nón lá -->
+  <path d="M392 132l118 84c-60 18-176 18-236 0z" fill="#f8e7b4"/>
+  <path d="M360 156c20 6 44 6 64 0M328 180c36 10 92 10 128 0" fill="none" stroke="#c9a85c" stroke-width="4"/>
+  <!-- thuyền thúng -->
+  <path d="M176 352h432c-6 72-92 108-216 108s-210-36-216-108z" fill="#c98243"/>
+  <path d="M196 392l44 50M250 366l74 86M330 366l80 92M410 366l72 82M490 366l50 54M590 392l-44 44M534 366l-74 86M454 366l-80 92M374 366l-72 82M294 366l-50 54" fill="none" stroke="#8f5626" stroke-width="4"/>
+  <ellipse cx="392" cy="358" rx="222" ry="20" fill="#e7a766"/>
+  <path d="M186 362c60 20 352 20 412 0" fill="none"/>
+  <!-- tay và mái chèo -->
+  <path d="M600 226L476 470" fill="none" stroke-width="18"/><path d="M600 226L476 470" fill="none" stroke="#f0c27a" stroke-width="8"/>
+  <path d="M486 446l-40 34c-4 16 20 26 34 16l30-34z" fill="#f0c27a"/>
+  <path d="M462 322c28 22 54 20 82 14" fill="none" stroke-width="24"/><path d="M462 322c28 22 54 20 82 14" fill="none" stroke="#ff6f61" stroke-width="14"/>
+  <!-- sen -->
+  <g transform="translate(90 404)"><ellipse cx="0" cy="14" rx="52" ry="14" fill="#2fbf71"/><path d="M0 10c-34 0-40-20-40-30 18 0 26 8 28 12-2-18 6-28 12-34 6 6 14 16 12 34 2-4 10-12 28-12 0 10-6 30-40 30z" fill="#ff8fc0"/></g>
+</svg>

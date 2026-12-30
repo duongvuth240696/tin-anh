@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#1e2142" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="500" fill="#3d3a8c" stroke="none"/>
+  <!-- sọc tường -->
+  <path d="M0 0h50v400H0zM100 0h50v400h-50zM200 0h50v400h-50zM300 0h50v400h-50zM400 0h50v400h-50zM500 0h50v400h-50zM600 0h50v400h-50zM700 0h50v400h-50z" fill="#4643a0" stroke="none"/>
+  <rect x="-10" y="400" width="820" height="110" fill="#8a5a9e"/>
+  <!-- cửa sổ -->
+  <rect x="300" y="36" width="150" height="150" rx="14" fill="#1b1d4d"/><path d="M375 36v150M300 110h150" fill="none" stroke="#f2b27a" stroke-width="8"/><rect x="300" y="36" width="150" height="150" rx="14" fill="none" stroke="#f2b27a" stroke-width="8"/>
+  <g fill="#ffe88a" stroke="none"><path d="M334 60l5 11 11 5-11 5-5 11-5-11-11-5 11-5zM414 128l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/><circle cx="412" cy="72" r="5"/><circle cx="332" cy="146" r="5"/></g>
+  <!-- ánh sáng điện thoại -->
+  <path d="M560 150L150 120v240l410-30z" fill="#9be8ff" opacity=".35" stroke="none"/>
+  <circle cx="600" cy="210" r="170" fill="#9be8ff" opacity=".28" stroke="none"/>
+  <!-- đầu giường -->
+  <path d="M60 440V190c0-50 40-70 70-70h20v320z" fill="#c98243"/><path d="M90 420V200c0-26 18-42 40-44" fill="none" stroke="#8f5626"/>
+  <!-- gối -->
+  <path d="M130 286c-14-40 20-56 60-50 50-10 110-8 134 6 24 20 16 90-8 102-50 10-120 10-160 0-24-10-30-30-26-58z" fill="#fff"/>
+  <!-- mặt trăng -->
+  <circle cx="236" cy="246" r="92" fill="#ffe27a"/>
+  <g fill="#f2c74e" stroke="none"><circle cx="176" cy="282" r="12"/><circle cx="300" cy="222" r="9"/><circle cx="292" cy="300" r="13"/></g>
+  <!-- mũ ngủ -->
+  <path d="M152 204c10-70 80-104 150-62 50 6 70 40 66 74-22-22-44-26-62-22z" fill="#ff7f9e"/>
+  <path d="M206 142c-6 14-8 26-6 44M262 132c-6 14-8 30-4 50" fill="none" stroke="#fff" stroke-width="8"/>
+  <path d="M146 212c40-26 120-32 170-12 10 4 6 26-6 24-48-14-106-10-150 10-14 4-26-14-14-22z" fill="#fff"/><circle cx="368" cy="226" r="17" fill="#fff"/>
+  <!-- mặt thao thức -->
+  <circle cx="206" cy="256" r="23" fill="#fff"/><circle cx="268" cy="254" r="23" fill="#fff"/>
+  <g stroke="none"><circle cx="213" cy="254" r="8" fill="#1e2142"/><circle cx="275" cy="252" r="8" fill="#1e2142"/></g>
+  <path d="M188 286c10 8 26 8 36 0M250 284c10 8 26 8 36 0" fill="none" stroke="#9a6bc4" stroke-width="6"/>
+  <path d="M184 240c8-10 30-14 42-6M250 234c12-8 32-6 40 4" fill="#f2c74e" stroke-width="5"/>
+  <path d="M214 312c8-10 16 6 24-2s14 4 20-2" fill="none"/>
+  <!-- chăn -->
+  <path d="M120 440v-90c50-30 130-14 200-10 120-20 260-20 400 10 20 10 20 50 20 90z" fill="#2fbf9b"/>
+  <path d="M120 350c60-30 130-14 200-10v34c-80-6-140-10-200 12z" fill="#b8f3e0"/>
+  <g fill="#ffd23f" stroke="none"><circle cx="380" cy="396" r="11"/><circle cx="470" cy="376" r="11"/><circle cx="560" cy="410" r="11"/><circle cx="660" cy="390" r="11"/><circle cx="230" cy="412" r="11"/></g>
+  <path d="M60 436h700v34H60z" fill="#c98243"/><path d="M84 470v24M736 470v24" fill="none" stroke-width="16"/>
+  <!-- tay trăng giữ chăn -->
+  <ellipse cx="180" cy="352" rx="20" ry="15" fill="#ffe27a"/><ellipse cx="288" cy="348" rx="20" ry="15" fill="#ffe27a"/>
+  <!-- điện thoại nhảy -->
+  <path d="M548 336c10 12 90 12 104 0" fill="none" stroke="#1c8f73" stroke-width="7"/>
+  <path d="M582 288l-24 30M632 290l24 26" fill="none" stroke-width="12"/><path d="M534 326c4-16 32-16 34 0zM646 324c4-16 32-14 34 2z" fill="#e8394f"/>
+  <path d="M548 200l-50-46M664 196l46-52" fill="none" stroke-width="12"/><circle cx="496" cy="152" r="13" fill="#fff"/><circle cx="712" cy="142" r="13" fill="#fff"/>
+  <g transform="rotate(-5 606 196)">
+    <rect x="544" y="92" width="124" height="206" rx="22" fill="#6f5bff"/><rect x="556" y="110" width="100" height="166" rx="10" fill="#c9f6ff"/>
+    <path d="M594 101h24" fill="none" stroke-width="4"/>
+    <circle cx="586" cy="172" r="17" fill="#fff"/><circle cx="628" cy="172" r="17" fill="#fff"/>
+    <g stroke="none"><circle cx="582" cy="174" r="8" fill="#1e2142"/><circle cx="624" cy="174" r="8" fill="#1e2142"/><circle cx="585" cy="170" r="3" fill="#fff"/><circle cx="627" cy="170" r="3" fill="#fff"/><ellipse cx="570" cy="202" rx="9" ry="6" fill="#ff9fb5"/><ellipse cx="642" cy="202" rx="9" ry="6" fill="#ff9fb5"/></g>
+    <path d="M582 204c4 38 46 38 50 0z" fill="#e8394f"/><path d="M590 208h34" fill="none" stroke="#fff" stroke-width="7"/>
+  </g>
+  <!-- thông báo bay ra -->
+  <g><path d="M466 60h62c10 0 10 40 0 40h-34l-16 16v-16h-12c-10 0-10-40 0-40z" fill="#fff"/><path d="M497 90c-22-14-10-24 0-14 10-10 22 0 0 14z" fill="#e8394f" stroke-width="3"/></g>
+  <g><path d="M700 46h56c10 0 10 40 0 40h-8v16l-16-16h-32c-10 0-10-40 0-40z" fill="#ffd23f"/><g fill="#1e2142" stroke="none"><circle cx="712" cy="66" r="5"/><circle cx="728" cy="66" r="5"/><circle cx="744" cy="66" r="5"/></g></g>
+</svg>
