@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#1e2142" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="800" height="500" fill="#ff9e7a" stroke="none"/>
+  <rect y="0" width="800" height="150" fill="#a884f3" stroke="none"/>
+  <rect y="150" width="800" height="90" fill="#ff8fc0" stroke="none"/>
+  <!-- mặt trời lặn -->
+  <circle cx="400" cy="330" r="190" fill="#ffd23f"/>
+  <path d="M206 350h388M214 380h372M232 410h336" stroke="#ff9e7a" stroke-width="12" fill="none"/>
+  <!-- đồi và biển -->
+  <path d="M-10 420c90-50 180-40 260-6 90 36 210 34 300 0 90-34 180-30 260 10v90H-10z" fill="#36b6d9"/>
+  <path d="M-10 462c140-34 280 10 420 4 150-6 260-34 400-6v50H-10z" fill="#ffe3a1"/>
+  <!-- cọ trái -->
+  <path d="M78 476c18-90 14-170 4-236l22-4c16 80 18 160 6 240z" fill="#b8703a"/>
+  <path d="M96 296l-10 4M100 336l-12 2M102 378l-14 0M100 420l-14 0" fill="none"/>
+  <path d="M92 240c-40-34-84-22-100 16 34-14 64-12 100-16zM92 240c-22-50-64-62-92-44 38 6 64 20 92 44zM92 240c8-54 48-72 82-58-34 12-56 28-82 58zM92 240c40-26 80-12 92 26-32-18-58-22-92-26z" fill="#2fbf71"/>
+  <!-- cọ phải -->
+  <path d="M692 476c-14-80-10-150 8-214l22 6c-14 66-16 134-4 208z" fill="#b8703a"/>
+  <path d="M696 330l14 3M692 372l16 2M692 414l16 0" fill="none"/>
+  <path d="M712 266c-40-34-84-20-96 18 34-16 62-16 96-18zM712 266c-20-50-60-62-88-44 36 6 62 20 88 44zM712 266c10-50 48-66 80-52-34 12-54 26-80 52zM712 266c40-22 78-8 88 28-30-18-56-24-88-28z" fill="#3fae7a"/>
+  <!-- vệt bay -->
+  <path d="M30 330c50 20 90 26 130 22M20 370c40 16 80 20 116 16" fill="none" stroke="#fff" stroke-width="8"/>
+  <!-- chiếc vé -->
+  <g transform="rotate(-8 400 380)">
+    <path d="M176 340h448v26a20 20 0 0 0 0 40v28H176v-28a20 20 0 0 0 0-40z" fill="#fff4d6"/>
+    <path d="M520 344v88" fill="none" stroke-dasharray="4 14"/>
+    <path d="M206 414h130M206 396h84" fill="none" stroke="#6f8bff" stroke-width="7"/>
+    <path d="M572 364l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="#ffd23f"/>
+  </g>
+  <!-- chân -->
+  <path d="M358 316c-14 24-20 40-44 46M446 304c10 24 22 34 46 34" fill="none" stroke-width="22"/>
+  <path d="M358 316c-14 24-20 40-44 46M446 304c10 24 22 34 46 34" fill="none" stroke="#fff" stroke-width="12"/>
+  <ellipse cx="308" cy="366" rx="24" ry="13" fill="#e8394f"/><ellipse cx="498" cy="340" rx="24" ry="13" fill="#e8394f"/>
+  <!-- tay -->
+  <path d="M296 210c-34-10-50-34-56-66M504 204c32-10 48-34 54-66" fill="none" stroke-width="22"/>
+  <path d="M296 210c-34-10-50-34-56-66M504 204c32-10 48-34 54-66" fill="none" stroke="#fff" stroke-width="12"/>
+  <circle cx="238" cy="136" r="17" fill="#fff"/><circle cx="560" cy="130" r="17" fill="#fff"/>
+  <!-- tấm bia -->
+  <circle cx="400" cy="196" r="128" fill="#fff"/>
+  <circle cx="400" cy="196" r="102" fill="#36b6d9"/>
+  <circle cx="400" cy="196" r="76" fill="#ff6f61"/>
+  <circle cx="364" cy="176" r="22" fill="#fff"/><circle cx="436" cy="176" r="22" fill="#fff"/>
+  <g stroke="none"><circle cx="368" cy="178" r="11" fill="#1e2142"/><circle cx="440" cy="178" r="11" fill="#1e2142"/><circle cx="372" cy="173" r="4" fill="#fff"/><circle cx="444" cy="173" r="4" fill="#fff"/><ellipse cx="342" cy="208" rx="11" ry="7" fill="#ffc2b8"/><ellipse cx="458" cy="208" rx="11" ry="7" fill="#ffc2b8"/></g>
+  <path d="M374 208c6 36 46 36 52 0z" fill="#8c1f35"/>
+  <!-- băng đô -->
+  <path d="M296 120c60-34 148-34 208 0l-10 26c-56-28-132-28-188 0z" fill="#ffd23f"/>
+  <!-- huy chương bạc -->
+  <path d="M340 296l46 26M460 296l-46 26" fill="none" stroke="#1e2142" stroke-width="18"/>
+  <path d="M340 296l46 26M460 296l-46 26" fill="none" stroke="#6f8bff" stroke-width="9"/>
+  <circle cx="400" cy="342" r="32" fill="#dfe6f2"/><circle cx="400" cy="342" r="20" fill="#f7faff" stroke-width="4"/>
+  <path d="M392 338l8-7v22" fill="none" stroke="none"/>
+  <path d="M400 330l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#b8c4da" stroke-width="3"/>
+  <!-- pháo giấy -->
+  <g stroke-width="3"><path d="M150 60l18 8-8 16z" fill="#ffd23f"/><path d="M640 50l16-8 6 18z" fill="#2fbf71"/><path d="M590 90l16 4-10 14z" fill="#fff"/><path d="M210 40l14-8 6 16z" fill="#ff6f61"/><path d="M60 110l16 4-10 14z" fill="#36b6d9"/><path d="M730 120l16-6 2 18z" fill="#ffd23f"/></g>
+</svg>
